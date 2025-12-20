@@ -1,0 +1,11 @@
+CGS
+
+copy "C:\CGS_DLL\ExceptionLib.dll" "$(TargetDir)"
+copy "C:\CGS_DLL\HelperClassLib.dll" "$(TargetDir)"
+
+Master
+
+copy "C:\CGS_DLL\ExceptionLib.dll" "$(ProjectDir)bin\debug\"
+copy "C:\CGS_DLL\HelperClassLib.dll" "$(ProjectDir)bin\debug\"
+
+35400216
