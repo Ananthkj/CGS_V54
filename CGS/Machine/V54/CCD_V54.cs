@@ -1,4 +1,5 @@
-﻿using Master;
+﻿using ExceptionLib;
+using Master;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +24,10 @@ namespace CGS.Machine.V54
                     ObjectList.CCD_Log.Log("Send : " + "CGInspect,Straight");
                     return true;
                 }
+                else
+                {
+                    CommonAlarmHandler.HandleError((int)DIO.DIDO.ECode.Communication_Error, "Cognex_Server1");
+                }
                 return false;
             }
             else
@@ -38,6 +43,10 @@ namespace CGS.Machine.V54
                 {
                     ObjectList.CCD_Log.Log("Send : " + "ICECamera," + SN + "," + color + ",ICEImageFileName");
                     return true;
+                }
+                else
+                {
+                    CommonAlarmHandler.HandleError((int)DIO.DIDO.ECode.Communication_Error, "Cognex_Server1");
                 }
                 return false;
             }
@@ -55,6 +64,10 @@ namespace CGS.Machine.V54
                     ObjectList.CCD_Log.Log("Send : " + "HSGPose," + SN + "," + color + ",1");
                     return true;
                 }
+                else
+                {
+                    CommonAlarmHandler.HandleError((int)DIO.DIDO.ECode.Communication_Error, "Cognex_Server1");
+                }
                 return false;
             }
             else
@@ -70,6 +83,10 @@ namespace CGS.Machine.V54
                 {
                     ObjectList.CCD_Log.Log("Send : " + "HSGPose," + SN + "," + color + ",2");
                     return true;
+                }
+                else
+                {
+                    CommonAlarmHandler.HandleError((int)DIO.DIDO.ECode.Communication_Error, "Cognex_Server1");
                 }
                 return false;
             }
@@ -97,6 +114,10 @@ namespace CGS.Machine.V54
                     ObjectList.CCD_Log.Log("Send : "+ command);
                     return true;
                 }
+                else
+                {
+                    CommonAlarmHandler.HandleError((int)DIO.DIDO.ECode.Communication_Error, "Cognex_Server1");
+                }
                 return false;
             }
             else
@@ -120,6 +141,10 @@ namespace CGS.Machine.V54
                     ObjectList.CCD_Log.Log("Send : "+command);
                     return true;
                 }
+                else
+                {
+                    CommonAlarmHandler.HandleError((int)DIO.DIDO.ECode.Communication_Error, "Cognex_Server1");
+                }
                 return false;
             }
             else
@@ -130,93 +155,67 @@ namespace CGS.Machine.V54
 
         public override bool Group_Cmd_Trigger(string SN, Group_CCD_Trigger Grp_Cmd)
         {
+            string Grp_Command = string.Empty;
             switch(Grp_Cmd)
             {
                 case Group_CCD_Trigger.OK:
-                    if (ObjectList.CCD1.Send("GROUP,"+SN+",OK,Remark"))
-                    {
-                        return true;
-                    }
+                    Grp_Command = "GROUP," + SN + ",OK,Remark";
                     break;
 
                 case Group_CCD_Trigger.NG:
-                    if (ObjectList.CCD1.Send("GROUP," + SN + ",NG,Remark"))
-                    {
-                        return true;
-                    }
+                    Grp_Command = "GROUP," + SN + ",NG,Remark";
                     break;
 
                 case Group_CCD_Trigger.CG_Inspect_Toss:
-                    if (ObjectList.CCD1.Send("GROUP," + SN + ",Toss_CGInspectData"))
-                    {
-                        return true;
-                    }
+                    Grp_Command = "GROUP," + SN + ",Toss_CGInspectData";
                     break;
 
                 case Group_CCD_Trigger.ICE_Toss:
-                    if (ObjectList.CCD1.Send("GROUP," + SN + ",Toss_ICE"))
-                    {
-                        return true;
-                    }
+                    Grp_Command = "GROUP," + SN + ",Toss_ICE";
                     break;
 
                 case Group_CCD_Trigger.HSG_Pose1_Toss:
-                    if (ObjectList.CCD1.Send("GROUP," + SN + ",Toss_HSGPose_1"))
-                    {
-                        return true;
-                    }
+                    Grp_Command = "GROUP," + SN + ",Toss_HSGPose_1";
                     break;
 
                 case Group_CCD_Trigger.HSG_Pose2_Toss:
-                    if (ObjectList.CCD1.Send("GROUP," + SN + ",Toss_HSGPose_2"))
-                    {
-                        return true;
-                    }
+                    Grp_Command = "GROUP," + SN + ",Toss_HSGPose_2";
                     break;
 
                 case Group_CCD_Trigger.CG_Pose1_Toss:
-                    if (ObjectList.CCD1.Send("GROUP," + SN + ",Toss_CGPose1"))
-                    {
-                        return true;
-                    }
+                    Grp_Command = "GROUP," + SN + ",Toss_CGPose1";
                     break;
 
                 case Group_CCD_Trigger.CG_Pose2_Toss:
-                    if (ObjectList.CCD1.Send("GROUP," + SN + ",Toss_CGPose2"))
-                    {
-                        return true;
-                    }
+                    Grp_Command = "GROUP," + SN + ",Toss_CGPose2";
                     break;
 
                 case Group_CCD_Trigger.Force_Toss:
-                    if (ObjectList.CCD1.Send("GROUP," + SN + ",Toss_40N"))
-                    {
-                        return true;
-                    }
+                    Grp_Command = "GROUP," + SN + ",Toss_40N";
                     break;
 
                 case Group_CCD_Trigger.UOP_Toss:
-                    if (ObjectList.CCD1.Send("GROUP," + SN + ",Toss_BALI_UOP_REEOR"))
-                    {
-                        return true;
-                    }
+                    Grp_Command = "GROUP," + SN + ",Toss_BALI_UOP_REEOR";
                     break;
 
                 case Group_CCD_Trigger.Vacuum_Toss:
-                    if (ObjectList.CCD1.Send("GROUP," + SN + ",Toss_Robot_Suction"))
-                    {
-                        return true;
-                    }
+                    Grp_Command = "GROUP," + SN + ",Toss_Robot_Suction";
                     break;
 
                 case Group_CCD_Trigger.PDCA_Toss:
-                    if (ObjectList.CCD1.Send("GROUP," + SN + ",Toss_PDCA"))
-                    {
-                        return true;
-                    }
+                    Grp_Command = "GROUP," + SN + ",Toss_PDCA";
                     break;
             }
-            return true;
+            if (ObjectList.CCD1.Send(Grp_Command))
+            {
+                ObjectList.CCD_Log.Log("Send : " + Grp_Command);
+                return true;
+            }
+            else
+            {
+                CommonAlarmHandler.HandleError((int)DIO.DIDO.ECode.Communication_Error, "Cognex_Server1");
+            }
+            return false;
         }
 
         public override void Calib_Robot_Data_Receive(string Robot_Respone)
