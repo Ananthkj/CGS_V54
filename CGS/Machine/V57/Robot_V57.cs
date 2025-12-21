@@ -352,7 +352,7 @@ namespace CGS.Machine.V57
             {
                 if(!ObjectList.Robot.CheckConnectionPing())
                 {
-                    CommonAlarmHandler.HandleError((int)ECode.Communication_Error, "Robot");
+                    GlobalVariable.AlarmTrigger(ECode.Robot_Communication_Error, true, 0);
                 }
                 GlobalVariable.AlarmTrigger(ECode.Robot_Alarm_Error, true, 0);
             }

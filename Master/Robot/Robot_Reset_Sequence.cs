@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using static DIO.DIDO;
 using static Program.Advantech_PCIE;
 
 namespace Master.CommonClass
@@ -127,7 +128,7 @@ namespace Master.CommonClass
                             }
                             else if(sw.ElapsedMilliseconds>10000)
                             {
-                                CommonAlarmHandler.HandleError((int)DIDO.ECode.Communication_Error, "Robot");
+                                GlobalVariable.AlarmTrigger(ECode.Robot_Communication_Error, true, 0);
                                 Stop_Robot_Reset();
                             }
                             break;

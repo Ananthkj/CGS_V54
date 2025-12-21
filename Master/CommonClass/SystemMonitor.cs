@@ -73,9 +73,9 @@ namespace Master
                 System_Monitor_thread_lock = true;
 
                 //check card open if not dont check anything below that
-                if (!GlobalVariable.g_CardInitSucc && !GlobalVariable.g_lstAlarmInfo[(int)ECode.Motion_Time_out_Error].AlarmHappen)
+                if (!GlobalVariable.g_CardInitSucc && !GlobalVariable.g_lstAlarmInfo[(int)ECode.Motion_Card_not_open].AlarmHappen)
                 {
-                    GlobalVariable.AlarmTrigger(ECode.Motion_Time_out_Error, true, 1);
+                    GlobalVariable.AlarmTrigger(ECode.Motion_Card_not_open, true, 1);
                     System_Monitor_thread_lock = false;
                     return;
                 }
