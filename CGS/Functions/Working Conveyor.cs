@@ -240,7 +240,10 @@ namespace CGS.Functions
                                 #region Logger
                                 await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 500: Start CG Installation Seq", "");
                                 #endregion
-                                if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Production || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.CPK)
+                                if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun 
+                                    || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Production 
+                                    || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.CPK
+                                    || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Dummy)
                                 {
                                     if (!Robot_Bypass)
                                     {
@@ -280,7 +283,10 @@ namespace CGS.Functions
 
                             #region Check completion of CG Installation Seq
                             case 600:
-                                if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Production || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.CPK)
+                                if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun 
+                                    || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Production 
+                                    || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.CPK
+                                    || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Dummy)
                                 {
                                     if (!Robo_CG_Installation.CG_Sequence_Start)
                                     {
@@ -435,7 +441,7 @@ namespace CGS.Functions
                                 #region Logger
                                 await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 1050: Check Rolling conveyor Safety Condition", "");
                                 #endregion
-                                if (!GlobalVariable.Roller_Bypass)
+                                if (!GlobalVariable.Roller_Bypass && GlobalVariable.g_bMachineMode != GlobalVariable.OperationMode.DryRun)
                                 {
                                     double ActPos_X = 0;
                                     double ActPvel = 0;
