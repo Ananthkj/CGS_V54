@@ -57,9 +57,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\Debug\CardDLL.dll</HintPath>
     </Reference>
-    <Reference Include="CGS-V54, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="CGS, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\CGS-V54.dll</HintPath>
+      <HintPath>bin\Debug\CGS.dll</HintPath>
     </Reference>
     <Reference Include="CylinderHelperLib, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -370,7 +370,7 @@
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PreBuildEvent>copy "C:\CGS_DLL\CGS.dll" "$(ProjectDir)bin"</PreBuildEvent>
+    <PreBuildEvent>copy "C:\CGS_DLL\CGS.dll" "$(TargetDir)"</PreBuildEvent>
   </PropertyGroup>
   <PropertyGroup>
     <PostBuildEvent>
