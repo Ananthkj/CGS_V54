@@ -79,7 +79,6 @@
     <Compile Include="Calibration\CCD_Static.cs" />
     <Compile Include="Calibration\RoboVisionCalibSeq.cs" />
     <Compile Include="Calibration\Roller_Calibration.cs" />
-    <Compile Include="Class1.cs" />
     <Compile Include="Common\GlobalAutoSequenceExecutor.cs" />
     <Compile Include="Functions\Loading Conveyor.cs" />
     <Compile Include="Functions\Rolling Conveyor.cs" />

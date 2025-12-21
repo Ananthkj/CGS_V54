@@ -1489,7 +1489,7 @@ namespace CGS.Robot
                                 break;
                                 #endregion
 
-                                #region GRR Sequence Validation-Not in Use
+                            #region GRR Sequence Validation-Not in Use
                                 if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.GRR)
                                 {
                                     if (GRR_Current_Count >= 8)
