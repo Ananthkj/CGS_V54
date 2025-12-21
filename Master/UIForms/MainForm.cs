@@ -444,7 +444,10 @@ namespace UI.UI_Forms
                             CGS.Calibration.CCD_Static.SW_Timeout.Stop();
                         }
                     }
-                    if (GlobalVariable.g_bMachineMode == OperationMode.Production || GlobalVariable.g_bMachineMode == OperationMode.DryRun)
+                    if (GlobalVariable.g_bMachineMode == OperationMode.Production
+                        || GlobalVariable.g_bMachineMode == OperationMode.CPK
+                        || GlobalVariable.g_bMachineMode == OperationMode.DryRun
+                        || GlobalVariable.g_bMachineMode == OperationMode.Dummy)
                     {
                         if (CGS.Functions.Loading_Conveyor.SW_Loading_Timeout.IsRunning)
                         {
@@ -487,6 +490,10 @@ namespace UI.UI_Forms
                         {
                             message = "Do you want to start Production sequence?";
                         }
+                        else if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Dummy)
+                        {
+                            message = "Do you want to start FAT+ sequence?";
+                        }
                         else if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun)
                         {
                             message = "Do you want to start Dryrun sequence?";
@@ -512,7 +519,10 @@ namespace UI.UI_Forms
                         {
                             if (GlobalVariable.Homing_Check())
                             {
-                                if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Production || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun || GlobalVariable.g_bMachineMode == OperationMode.CPK)
+                                if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Production 
+                                    || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun 
+                                    || GlobalVariable.g_bMachineMode == OperationMode.CPK 
+                                    || GlobalVariable.g_bMachineMode == OperationMode.Dummy)
                                 {
                                     if (!GlobalVariable.Robot_Bypass)
                                     {
@@ -635,7 +645,10 @@ namespace UI.UI_Forms
                                 {
                                     CGS.Calibration.CCD_Static.SW_Timeout.Start();
                                 }
-                                else if (GlobalVariable.g_bMachineMode == OperationMode.Production || GlobalVariable.g_bMachineMode == OperationMode.DryRun || GlobalVariable.g_bMachineMode == OperationMode.CPK)
+                                else if (GlobalVariable.g_bMachineMode == OperationMode.Production 
+                                    || GlobalVariable.g_bMachineMode == OperationMode.DryRun 
+                                    || GlobalVariable.g_bMachineMode == OperationMode.CPK 
+                                    || GlobalVariable.g_bMachineMode == OperationMode.Dummy)
                                 {
                                     CGS.Functions.Loading_Conveyor.SW_Loading_Timeout.Start();
                                     CGS.Functions.Working_Conveyor.SW_Working_Timeout.Start();

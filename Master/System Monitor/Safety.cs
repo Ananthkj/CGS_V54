@@ -42,9 +42,9 @@ namespace Master.CommonClass
                     if (GlobalVariable.g_CardInitSucc)
                     {
                         await Task.Delay(100);
-                        switch (iSafetyStep)
-                        {
-                            case 100:
+                        //switch (iSafetyStep)
+                        //{
+                            //case 100:
                                 if (!GlobalVariable.Safety_door_Bypass)
                                 {
                                     if (GlobalVariable.DI[(int)DIDO.EInput.Door_switch_sfty_Fb])
@@ -87,9 +87,9 @@ namespace Master.CommonClass
                                 {
                                     iSafetyStep = 200;
                                 }
-                                break;
+                                //break;
 
-                            case 200:
+                            //case 200:
                                 if (GlobalVariable.DI[(int)DIDO.EInput.E_Stop_Button_Sfty_Fb])
                                 {
                                     iSafetyStep = 300;
@@ -134,9 +134,9 @@ namespace Master.CommonClass
                                     emergency_pressed = true;
                                     safety_error = true;
                                 }
-                                break;
+                                //break;
 
-                            case 300:
+                            //case 300:
                                 if (GlobalVariable.DI[(int)DIDO.EInput.Main_Air_Press_Fb])
                                 {
                                     iSafetyStep = 100;
@@ -154,11 +154,11 @@ namespace Master.CommonClass
                                     }
                                     safety_error = true;
                                 }
-                                break;
+                                //break;
                         }
 
                     }
-                }
+                //}
             }
             catch (Exception ex)
             {

@@ -47,9 +47,9 @@ namespace Master.CommonClass
                     if (GlobalVariable.g_CardInitSucc)
                     {
                         await Task.Delay(50);
-                        switch (iPushButtonStep)
-                        {
-                            case 100:
+                        //switch (iPushButtonStep)
+                        //{
+                        //    case 100:
                                 if (GlobalVariable.DI[(int)EInput.Str_Pb])
                                 {
                                     if (!bhomeseq_running)
@@ -60,7 +60,10 @@ namespace Master.CommonClass
                                             {
                                                 if (Homing_Check())
                                                 {
-                                                    if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Production || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun || GlobalVariable.g_bMachineMode == OperationMode.CPK)
+                                                    if (GlobalVariable.g_bMachineMode == OperationMode.Production
+                                                        || GlobalVariable.g_bMachineMode == OperationMode.CPK
+                                                        || GlobalVariable.g_bMachineMode == OperationMode.DryRun
+                                                        || GlobalVariable.g_bMachineMode == OperationMode.Dummy)
                                                     {
                                                         if (!GlobalVariable.Robot_Bypass)
                                                         {
@@ -179,7 +182,10 @@ namespace Master.CommonClass
                                                     {
                                                         CGS.Calibration.CCD_Static.SW_Timeout.Start();
                                                     }
-                                                    else if (GlobalVariable.g_bMachineMode == OperationMode.Production || GlobalVariable.g_bMachineMode == OperationMode.DryRun || GlobalVariable.g_bMachineMode == OperationMode.CPK)
+                                                    else if (GlobalVariable.g_bMachineMode == OperationMode.Production 
+                                                            || GlobalVariable.g_bMachineMode == OperationMode.CPK 
+                                                            || GlobalVariable.g_bMachineMode == OperationMode.DryRun 
+                                                            || GlobalVariable.g_bMachineMode == OperationMode.Dummy)
                                                     {
                                                         CGS.Functions.Loading_Conveyor.SW_Loading_Timeout.Start();
                                                         CGS.Functions.Working_Conveyor.SW_Working_Timeout.Start();
@@ -216,10 +222,10 @@ namespace Master.CommonClass
                                     }
                                 }
                                 iPushButtonStep = 200;
-                                break;
+                                //break;
 
-                            case 200:
-                                if (GlobalVariable.DI[(int)EInput.Rst_Pb] )
+                            //case 200:
+                                if (GlobalVariable.DI[(int)EInput.Rst_Pb])
                                 {
                                     GlobalVariable.DIDO.WriteOPS(false, (int)EOutput.Str_Pb_Ind);
                                     GlobalVariable.DIDO.WriteOPS(true, (int)EOutput.Rst_Pb_Ind);
@@ -271,7 +277,10 @@ namespace Master.CommonClass
                                                 CGS.Calibration.CCD_Static.SW_Timeout.Stop();
                                             }
                                         }
-                                        else if (GlobalVariable.g_bMachineMode == OperationMode.Production || GlobalVariable.g_bMachineMode == OperationMode.DryRun)
+                                        else if (GlobalVariable.g_bMachineMode == OperationMode.Production
+                                                 || GlobalVariable.g_bMachineMode == OperationMode.CPK
+                                                 || GlobalVariable.g_bMachineMode == OperationMode.DryRun
+                                                 || GlobalVariable.g_bMachineMode == OperationMode.Dummy)
                                         {
                                             if (CGS.Functions.Loading_Conveyor.SW_Loading_Timeout.IsRunning)
                                             {
@@ -317,7 +326,7 @@ namespace Master.CommonClass
                                     //ObjectList.Rolling_gantry_Z.ServoOn(true);
                                     GlobalVariable.ResetAllAlarms();
                                     GlobalVariable.DIDO.WriteOPS(true, (int)EOutput.Main_Air_Valve_On_Sigl);
-                                    if(!GlobalVariable.g_bAlarm)
+                                    if (!GlobalVariable.g_bAlarm)
                                         GlobalVariable.Machine_State = GlobalVariable.MachineStatus.Ideal;
                                     if (Safety.emergency_pressed && !Robot_Reset_Sequence.Robot_Sequence_Running)
                                     {
@@ -415,9 +424,9 @@ namespace Master.CommonClass
                                 //    GlobalVariable.Machine_State = GlobalVariable.MachineStatus.Ideal;
                                 //}
                                 iPushButtonStep = 300;
-                                break;
+                                //break;
 
-                            case 300:
+                            //case 300:
                                 if (!GlobalVariable.DI[(int)EInput.Stp_PB])
                                 {
                                     GlobalVariable.DIDO.WriteOPS(false, (int)EOutput.Str_Pb_Ind);
@@ -448,7 +457,10 @@ namespace Master.CommonClass
                                                 CGS.Calibration.CCD_Static.SW_Timeout.Stop();
                                             }
                                         }
-                                        if (GlobalVariable.g_bMachineMode == OperationMode.Production || GlobalVariable.g_bMachineMode == OperationMode.DryRun)
+                                        if (GlobalVariable.g_bMachineMode == OperationMode.Production 
+                                            || GlobalVariable.g_bMachineMode == OperationMode.CPK 
+                                            || GlobalVariable.g_bMachineMode == OperationMode.DryRun 
+                                            || GlobalVariable.g_bMachineMode == OperationMode.Dummy)
                                         {
                                             if (CGS.Functions.Loading_Conveyor.SW_Loading_Timeout.IsRunning)
                                             {
@@ -472,9 +484,9 @@ namespace Master.CommonClass
                                         GlobalVariable.Machine_State = GlobalVariable.MachineStatus.Ideal;
                                 }
                                 iPushButtonStep = 400;
-                                break;
+                                //break;
 
-                            case 400:
+                            //case 400:
                                 if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun && GlobalVariable.bautoseq_running)
                                 {
                                     if (GlobalVariable.DI[(int)EInput.Load_Conv_Pall_Ent_Pres_Sen] || GlobalVariable.DI[(int)EInput.Load_Conv_Pall_Inp_Sen] /*||*/
@@ -534,10 +546,10 @@ namespace Master.CommonClass
                                     }
                                 }
                                 iPushButtonStep = 100;
-                                break;
+                                //break;
                         }
                     }
-                }
+                //}
             }
             catch (Exception ex)
             {

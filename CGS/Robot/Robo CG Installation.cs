@@ -743,13 +743,16 @@ namespace CGS.Robot
                             case 1000:// based on Cognex feedback
                                 if (GlobalVariable.g_bMachineMode != GlobalVariable.OperationMode.DryRun)
                                 {
-                                    if (ObjectList.CCD1.Receive().Contains("ICECamera,1"))
+                                    if (ObjectList.CCD1.Receive().Contains("ICECamera,1") || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Dummy)
                                     {
                                         #region Logger
                                         await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 1000: Recieved data for ICECamera", "");
                                         #endregion
                                         ObjectList.CCD_Log.Log("Receive : " + ObjectList.CCD1.Receive().Trim());
-                                        CCD.ICE_Receive(ObjectList.CCD1.Receive().Trim());
+                                        if (g_bMachineMode != GlobalVariable.OperationMode.Dummy)
+                                        {
+                                            CCD.ICE_Receive(ObjectList.CCD1.Receive().Trim());
+                                        }
                                         iRobotStep = 1100;
                                         retrigger_count = 0;
                                     }
@@ -1486,7 +1489,7 @@ namespace CGS.Robot
                                 break;
                                 #endregion
 
-                            #region GRR Sequence Validation-Not in Use
+                                #region GRR Sequence Validation-Not in Use
                                 if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.GRR)
                                 {
                                     if (GRR_Current_Count >= 8)
