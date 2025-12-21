@@ -180,6 +180,7 @@ namespace CGS.Calibration
                                     #region Logger
                                     await Logger.WriteLogasTask(Logger.LogType.Error, ModuleName, StationName, "Step 500: Working Conveyor Clamping Cylinder Extend Timeout", "");
                                     #endregion
+                                    break;
                                     //GlobalVariable.AlarmTrigger(ECode.Work_Conv_Pall_Pos_Cyl_Clamp_Timeout_Error, true, 0);
                                 }
                                 iCCDStaticStep = 600;
@@ -532,6 +533,7 @@ namespace CGS.Calibration
                                     #region Logger
                                     await Logger.WriteLogasTask(Logger.LogType.Error, ModuleName, StationName, "Step 2700: Working Conveyor Clamping Cylinder Retract Timeout", "");
                                     #endregion
+                                    break;
                                     //GlobalVariable.AlarmTrigger(ECode.Work_Conv_Pall_Pos_Cyl_Unclamp_Timeout_Error, true, 0);
                                 }
                                 iCCDStaticStep = 2800;
@@ -548,6 +550,7 @@ namespace CGS.Calibration
                                     #region Logger
                                     await Logger.WriteLogasTask(Logger.LogType.Error, ModuleName, StationName, "Step 2800: Lift Pallet Cylinder Retract Timeout", "");
                                     #endregion
+                                    break;
                                     //GlobalVariable.AlarmTrigger(ECode.Work_Conv_Pall_Lift_Cyl_Down_Timeout_Error, true, 0);
                                 }
                                 SW_Timeout.Restart();

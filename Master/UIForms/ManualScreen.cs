@@ -339,7 +339,7 @@ namespace UIForms
                 {
                     double dTargetPos = 0;
                     dTargetPos = Convert.ToDouble(txtServoX_Targetposition.Text);
-                    if (ServoAxis!=ObjectList.Rolling_gantry_Z)
+                    if (ServoAxis != ObjectList.Rolling_gantry_Z)
                     {
                         if (!CB_Safety.Checked)
                         {
@@ -407,10 +407,11 @@ namespace UIForms
         {
             try
             {
-                if (ServoAxis != null)
-                {
-                    ServoAxis.ServoOn(true);
-                }
+                if (GlobalVariable.DI[(int)EInput.E_Stop_Button_Sfty_Fb])
+                    if (ServoAxis != null)
+                    {
+                        ServoAxis.ServoOn(true);
+                    }
             }
             catch (Exception ex)
             {
@@ -422,10 +423,11 @@ namespace UIForms
         {
             try
             {
-                if (ServoAxis != null)
-                {
-                    ServoAxis.ServoOFF();
-                }
+                if (GlobalVariable.DI[(int)EInput.E_Stop_Button_Sfty_Fb])
+                    if (ServoAxis != null)
+                    {
+                        ServoAxis.ServoOFF();
+                    }
             }
             catch (Exception ex)
             {
@@ -437,10 +439,11 @@ namespace UIForms
         {
             try
             {
-                if (ServoAxis != null)
-                {
-                    ServoAxis.ResetAxis();
-                }
+                if (GlobalVariable.DI[(int)EInput.E_Stop_Button_Sfty_Fb])
+                    if (ServoAxis != null)
+                    {
+                        ServoAxis.ResetAxis();
+                    }
             }
             catch (Exception ex)
             {
@@ -1042,7 +1045,7 @@ namespace UIForms
                 //    MessageBox.Show("Please enter start position", "Manual Screen", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 //    return;
                 //}
-                if (txtPTP_Start.Text.Trim() == "" || txtPTP_End.Text.Trim() == ""  || txtPTP_Speed.Text.Trim() == "" || txtWait.Text.Trim() == "" || txtIteration.Text.Trim() == "")
+                if (txtPTP_Start.Text.Trim() == "" || txtPTP_End.Text.Trim() == "" || txtPTP_Speed.Text.Trim() == "" || txtWait.Text.Trim() == "" || txtIteration.Text.Trim() == "")
                 {
                     MessageBox.Show("Please enter valid data", "Manual Screen", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
@@ -1080,7 +1083,7 @@ namespace UIForms
                         isstoped = false;
                         return;
                     }
-                    if(ct.IsCancellationRequested)
+                    if (ct.IsCancellationRequested)
                     {
                         isstoped = false;
                         return;
@@ -1138,7 +1141,7 @@ namespace UIForms
 
                 MessageBox.Show("Point To Point Process Completed", "Manual Screen", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Invoke(new Action(() => btnPTP_Move.Enabled = true));
-                
+
 
 
             }
@@ -1659,28 +1662,28 @@ namespace UIForms
         #region CONVEYOR STEPPER 
 
 
-    //    public void LoadConveyorMotor()
-    //    {
+        //    public void LoadConveyorMotor()
+        //    {
 
-    //        cmbConveyorStepperCombo.SelectedIndexChanged -= cmbConveyorStepperCombo_SelectedIndexChanged;
+        //        cmbConveyorStepperCombo.SelectedIndexChanged -= cmbConveyorStepperCombo_SelectedIndexChanged;
 
-    //        var motorList = IO_Stepper_Config.ConvStepperMotorObj
-    //.Select(kv => new
-    //{
-    //    Key = kv.Key,
-    //    Motor = kv.Value,
-    //    Name = kv.Value.MotorName,
-    //})
-    //.ToList();
+        //        var motorList = IO_Stepper_Config.ConvStepperMotorObj
+        //.Select(kv => new
+        //{
+        //    Key = kv.Key,
+        //    Motor = kv.Value,
+        //    Name = kv.Value.MotorName,
+        //})
+        //.ToList();
 
-    //        cmbConveyorStepperCombo.DataSource = motorList;
-    //        cmbConveyorStepperCombo.DisplayMember = "Name";
-    //        cmbConveyorStepperCombo.ValueMember = "Key";
+        //        cmbConveyorStepperCombo.DataSource = motorList;
+        //        cmbConveyorStepperCombo.DisplayMember = "Name";
+        //        cmbConveyorStepperCombo.ValueMember = "Key";
 
-    //        cmbConveyorStepperCombo.SelectedIndex = 0; // select first item
-    //        cmbConveyorStepperCombo_SelectedIndexChanged(cmbConveyorStepperCombo, EventArgs.Empty);
-    //        cmbConveyorStepperCombo.SelectedIndexChanged += cmbConveyorStepperCombo_SelectedIndexChanged;
-    //    }
+        //        cmbConveyorStepperCombo.SelectedIndex = 0; // select first item
+        //        cmbConveyorStepperCombo_SelectedIndexChanged(cmbConveyorStepperCombo, EventArgs.Empty);
+        //        cmbConveyorStepperCombo.SelectedIndexChanged += cmbConveyorStepperCombo_SelectedIndexChanged;
+        //    }
 
         private void cmbConveyorStepperCombo_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -1901,7 +1904,7 @@ namespace UIForms
 
         private void txtHome_Velocity_TextChanged(object sender, EventArgs e)
         {
-            if(txtHome_Velocity.Text!= "" && Convert.ToInt32(txtHome_Velocity.Text)==0)
+            if (txtHome_Velocity.Text != "" && Convert.ToInt32(txtHome_Velocity.Text) == 0)
             {
                 txtHome_Velocity.Text = "";
                 MessageBox.Show("Please Enter Valid Speed", "Manual Screen", MessageBoxButtons.OK, MessageBoxIcon.Error);

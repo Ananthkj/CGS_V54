@@ -340,6 +340,7 @@ namespace CGS.Functions
                                     #region Action
                                     if (!Cylinder_config.Cylinders_List[(int)Cylinder_config.Cylinders.Loading_Conveyor_Stopper_Cylinder].Cylinder_Retract())
                                     {
+                                    break;
                                         //GlobalVariable.AlarmTrigger(DIDO.ECode.LoadingConvStopperCyl_Dn_Timeout_Error, true, 0);
                                     }
                                 #endregion
@@ -584,6 +585,7 @@ namespace CGS.Functions
                 GlobalVariable.Loading_Production_Log[(int)GlobalVariable.Production_Log.Priority] = "1";
             }
         }
+
         #region Loading Conv Autoseq old
         //public static async Task LoadingConvSeq(CancellationToken ct)
         //{

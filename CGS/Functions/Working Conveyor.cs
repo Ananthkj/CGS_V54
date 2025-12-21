@@ -70,7 +70,10 @@ namespace CGS.Functions
                                     await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 50: Initially Working conveyor stopper cylinder lift up condition", "");
                                     #endregion
                                     #region Action
-                                    Cylinder_config.Cylinders_List[(int)Cylinder_config.Cylinders.Working_Conveyor_Stopper_Cylinder].Cylinder_Extend();
+                                    if(!Cylinder_config.Cylinders_List[(int)Cylinder_config.Cylinders.Working_Conveyor_Stopper_Cylinder].Cylinder_Extend())
+                                    {
+                                        break;
+                                    }
                                     //{
                                     //    //GlobalVariable.AlarmTrigger(DIDO.ECode.LoadingConvStopperCyl_Up_Timeout_Error, true, 0);
                                     //}
@@ -149,6 +152,7 @@ namespace CGS.Functions
                                                 #region Error Log
                                                 await Logger.WriteLogasTask(Logger.LogType.Error, ModuleName, StationName, "Step 300: Lift Pallet Cylinder Extend Timeout", "");
                                                 #endregion
+                                                break;
                                                 //GlobalVariable.AlarmTrigger(ECode.Work_Conv_Pall_Lift_Cyl_Up_Timeout_Error, true, 0);
                                             }
                                             iWorkingConStep = 400;
@@ -173,6 +177,7 @@ namespace CGS.Functions
                                             #region Error Log
                                             await Logger.WriteLogasTask(Logger.LogType.Error, ModuleName, StationName, "Step 300: Lift Pallet Cylinder Extend Timeout", "");
                                             #endregion
+                                            break;
                                             //GlobalVariable.AlarmTrigger(ECode.Work_Conv_Pall_Lift_Cyl_Up_Timeout_Error, true, 0);
                                         }
                                     }
@@ -198,6 +203,7 @@ namespace CGS.Functions
                                         #region Logger
                                         await Logger.WriteLogasTask(Logger.LogType.Error, ModuleName, StationName, "Step 400: Working Conveyor Clamping Cylinder Extend Timeout", "");
                                         #endregion
+                                        break;
                                         //GlobalVariable.AlarmTrigger(ECode.Work_Conv_Pall_Pos_Cyl_Clamp_Timeout_Error, true, 0);
                                     }
                                     iWorkingConStep = 450;
@@ -264,6 +270,7 @@ namespace CGS.Functions
                                     #region Error Log
                                     await Logger.WriteLogasTask(Logger.LogType.Error, ModuleName, StationName, "Step 300: Lift Pallet Cylinder Extend Timeout", "");
                                     #endregion
+                                    break;
                                     //GlobalVariable.AlarmTrigger(ECode.Work_Conv_Pall_Lift_Cyl_Up_Timeout_Error, true, 0);
                                 }
                                 //}
@@ -326,6 +333,7 @@ namespace CGS.Functions
                                         #region Error Log
                                         await Logger.WriteLogasTask(Logger.LogType.Error, ModuleName, StationName, "Step 800: Lift Pallet Cylinder Retract Timeout", "");
                                         #endregion
+                                        break;
                                         //GlobalVariable.AlarmTrigger(ECode.Work_Conv_Pall_Lift_Cyl_Down_Timeout_Error, true, 0);
                                     }
                                 }
@@ -415,6 +423,7 @@ namespace CGS.Functions
                                     #region Error Log
                                     await Logger.WriteLogasTask(Logger.LogType.Error, ModuleName, StationName, "Step 1000: Working conveyor stopper cylinder Retract Timeout", "");
                                     #endregion
+                                    break;
                                     //GlobalVariable.AlarmTrigger(ECode.Work_Conv_Stp_Cyl_Down_Timeout_Error, true, 0);
                                 }
                                 iWorkingConStep = 1050;

@@ -47,9 +47,9 @@ namespace CGS.Robot
                 CCD = new CGS.Machine.V54.CCD_V54();
                 Robot = new CGS.Machine.V54.Robot_V54();
             }
-            else if(GlobalVariable.Project =="V57")
+            else if (GlobalVariable.Project == "V57")
             {
-                CCD = new CGS.Machine.V57.CCD_V57(); 
+                CCD = new CGS.Machine.V57.CCD_V57();
                 Robot = new CGS.Machine.V57.Robot_V57();
             }
             CG_Sequence_Start = false;
@@ -74,7 +74,7 @@ namespace CGS.Robot
         public static string Robot_Data = string.Empty;
         public static string MLB_SN = string.Empty;
         private static int retrigger_count;
-        private static int Max_No_of_ClosedLoop=4;
+        private static int Max_No_of_ClosedLoop = 4;
         public static int GRR_Current_Count = 0;
         public static async Task CGInstallSequence(CancellationToken ct)
         {
@@ -1570,7 +1570,7 @@ namespace CGS.Robot
                                     //if (GlobalVariable.g_bMachineMode != GlobalVariable.OperationMode.DryRun)
                                     //    iRobotStep = 2300;
                                     //else
-                                    if(GlobalVariable.g_bMachineMode!=GlobalVariable.OperationMode.DryRun)
+                                    if (GlobalVariable.g_bMachineMode != GlobalVariable.OperationMode.DryRun)
                                         Robot.Robot_SEQ5_Receive(ObjectList.Robot.Receive());
                                     retrigger_count = 0;
                                     if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun)
@@ -1864,11 +1864,11 @@ namespace CGS.Robot
                                     #endregion
                                     await Task.Delay(50);
                                     SW_CGTimeout.Restart();
-                                    ObjectList.Tossing_Log.Log(GlobalVariable.Working_Production_Log[(int)GlobalVariable.Production_Log.CGS_Pallet_SN] + ","+
+                                    ObjectList.Tossing_Log.Log(GlobalVariable.Working_Production_Log[(int)GlobalVariable.Production_Log.CGS_Pallet_SN] + "," +
                                                                GlobalVariable.Working_Production_Log[(int)GlobalVariable.Production_Log.Display_SN] + "," +
                                                                GlobalVariable.Working_Production_Log[(int)GlobalVariable.Production_Log.WipSN] + "," +
                                                                Tossing_Reason);
-                                    if(string.IsNullOrEmpty(GlobalVariable.Working_Product_Info.Result))
+                                    if (string.IsNullOrEmpty(GlobalVariable.Working_Product_Info.Result))
                                     {
                                         GlobalVariable.Working_Product_Info.Result = "TOSS";
                                     }
@@ -1915,19 +1915,21 @@ namespace CGS.Robot
                                 if (Cylinder_config.Cylinders_List[(int)Cylinder_config.Cylinders.Working_Conveyor_CG_Open_Cylinder].Cylinder_Retract())
                                 {
                                     string result = CG_Install_Result ? "OK" : "NG";
-                                    if (CG_Install_Result)
+                                    if (CG_Install_Result || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun)
                                     {
-                                        CCD.Group_Cmd_Trigger(MLB_SN, Group_CCD_Trigger.OK);
+                                        if (!GlobalVariable.CCD_Bypass)
+                                            CCD.Group_Cmd_Trigger(MLB_SN, Group_CCD_Trigger.OK);
                                         CG_Sequence_Toss = false;
                                     }
                                     else
                                     {
-                                        CCD.Group_Cmd_Trigger(MLB_SN, Group_CCD_Trigger.NG);
+                                        if (!GlobalVariable.CCD_Bypass)
+                                            CCD.Group_Cmd_Trigger(MLB_SN, Group_CCD_Trigger.NG);
                                         CG_Sequence_Toss = true;
                                     }
-                                    if(GlobalVariable.Working_Product_Info.Result!="TOSS")
+                                    if (GlobalVariable.Working_Product_Info.Result != "TOSS")
                                     {
-                                        if(CG_Install_Result)
+                                        if (CG_Install_Result)
                                         {
                                             GlobalVariable.Working_Product_Info.Result = "OK";
                                         }

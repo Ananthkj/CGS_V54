@@ -244,13 +244,17 @@ namespace Master
         {
             if (GlobalVariable.DI[(int)EInput.Robot_Running_FB])
             {
-                int RoboSelectionMode;
+                int RoboSelectionMode, RobotDummyMode;
                 if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun)
                 {
                     RoboSelectionMode = 1;
+                    RobotDummyMode = 0;
                 }
                 else
                 {
+                    RobotDummyMode = 0;
+                    if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Dummy)
+                        RobotDummyMode = 1;
                     RoboSelectionMode = 0;
                 }
                 ObjectList.Robot.ClearRcvdDta();
@@ -263,7 +267,7 @@ namespace Master
                         break;
 
                     case RobotMode.Automode:
-                        if (ObjectList.Robot.Send($"AUTO_MODE,1,0,Auto_mode_Selected,999.999,{RoboSelectionMode},999.999,999.999," + $"999.999,999.999,{DateTime.Now.ToString("dd/MM/yyyy_HH:mm:ss:ffff")},IN,END"))
+                        if (ObjectList.Robot.Send($"AUTO_MODE,1,0,Auto_mode_Selected,999.999,{RoboSelectionMode},{RobotDummyMode},999.999," + $"999.999,999.999,{DateTime.Now.ToString("dd/MM/yyyy_HH:mm:ss:ffff")},IN,END"))
                         {
 
                         }

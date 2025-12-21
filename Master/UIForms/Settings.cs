@@ -52,6 +52,7 @@ namespace UI
             radioButtongrr.Checked = GlobalVariable.g_bMachineMode == OperationMode.GRR;
             radioButtonStatic.Checked = GlobalVariable.g_bMachineMode == OperationMode.Static;
             radioButtonDynamic.Checked = GlobalVariable.g_bMachineMode == OperationMode.Dynamic;
+            radioButtonDummy.Checked = GlobalVariable.g_bMachineMode == OperationMode.Dummy;
 
 
             Buzzer_Bypass.Checked = GlobalVariable.Buzzer_Bypass;
@@ -332,6 +333,7 @@ namespace UI
                       radioButtongrr.Checked ? OperationMode.GRR :
                       radioButtonStatic.Checked ? OperationMode.Static :
                       radioButtonDynamic.Checked ? OperationMode.Dynamic :
+                      radioButtonDummy.Checked ? OperationMode.Dummy :
                       GlobalVariable.g_bMachineMode;
                 if(GlobalVariable.prev_g_bMachineMode != GlobalVariable.g_bMachineMode)
                 {
@@ -1062,7 +1064,7 @@ namespace UI
         {
             if (GlobalVariable.b_gHoming)
             {
-                DialogResult resut = MessageBox.Show("Do you want to start roller calibration?", "", MessageBoxButtons.YesNo);
+                DialogResult resut = MessageBox.Show("Do you want to start roller presspaper?", "", MessageBoxButtons.YesNo);
                 if (resut == DialogResult.Yes)
                 {
                     GlobalVariable.Roller_Calibration_Started = true;

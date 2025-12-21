@@ -47,9 +47,9 @@ namespace Master.CommonClass
                     if (GlobalVariable.g_CardInitSucc)
                     {
                         await Task.Delay(100);
-                        switch (iAlarmStep)
-                        {
-                            case 100:
+                        //switch (iAlarmStep)
+                        //{
+                        //    case 100:
                                 if (GlobalVariable.DI[(int)DIDO.EInput.FFU_Fan_Err_Fb]|| FFU_Bypass)
                                 {
                                     iAlarmStep = 200;
@@ -62,9 +62,9 @@ namespace Master.CommonClass
                                         GlobalVariable.AlarmTrigger(DIDO.ECode.FFU_Error, true, 0);
                                     }
                                 }
-                                break;
+                                //break;
 
-                            case 200:
+                            //case 200:
                                 if (!StepperObjects.StepperMotorObj[StepperObjects.StepperEnum.LoadingConveyor].AxisEnabled)
                                 {
                                     if (GlobalVariable.DI[(int)DIDO.EInput.Load_Conv_Motor_Alm_Sigl])
@@ -77,7 +77,7 @@ namespace Master.CommonClass
                                         {
                                             alarm_happened = true;
                                             CommonAlarmHandler.HandleError((int)DIDO.ECode.DriveError_Error, "Loading_Conveyor_Stepper");
-                                            break;
+                                            //break;
                                         }
                                     }
                                 }
@@ -94,9 +94,9 @@ namespace Master.CommonClass
                                     }
                                     iAlarmStep = 300;
                                 }
-                                break;
+                                //break;
 
-                            case 300:
+                            //case 300:
                                 if (!StepperObjects.StepperMotorObj[StepperObjects.StepperEnum.WorkingConveyor].AxisEnabled)
                                 {
                                     if (GlobalVariable.DI[(int)DIDO.EInput.Work_Conv_Motor_Alm_Sigl])
@@ -120,14 +120,14 @@ namespace Master.CommonClass
                                         {
                                             alarm_happened = true;
                                             CommonAlarmHandler.HandleError((int)DIDO.ECode.DriveError_Error, "Loading_Conveyor_Stepper");
-                                            break;
+                                            //break;
                                         }
                                     }
                                     iAlarmStep = 400;
                                 }
-                                break;
+                                //break;
 
-                            case 400:
+                            //case 400:
                                 if (!StepperObjects.StepperMotorObj[StepperObjects.StepperEnum.RollingConveyor].AxisEnabled)
                                 {
                                     if (GlobalVariable.DI[(int)DIDO.EInput.Rolling_Conv_Motor_Alm_Sigl])
@@ -156,9 +156,9 @@ namespace Master.CommonClass
                                     }
                                     iAlarmStep = 500;
                                 }
-                                break;
+                                //break;
 
-                            case 500:
+                            //case 500:
                                 if (!GlobalVariable.Roller_Bypass)
                                 {
                                     if (!ObjectList.Rolling_gantry_X.ToGetStatus().Contains("ERROR"))
@@ -198,9 +198,9 @@ namespace Master.CommonClass
                                 {
                                     iAlarmStep = 600;
                                 }
-                                break;
+                                //break;
 
-                            case 600:
+                            //case 600:
                                 if (!GlobalVariable.Roller_Bypass)
                                 {
                                     if (!ObjectList.Rolling_gantry_Y.ToGetStatus().Contains("ERROR"))
@@ -240,9 +240,9 @@ namespace Master.CommonClass
                                 {
                                     iAlarmStep = 700;
                                 }
-                                break;
+                                //break;
 
-                            case 700:
+                            //case 700:
                                 if (!GlobalVariable.Roller_Bypass)
                                 {
                                     if (!ObjectList.Rolling_gantry_Z.ToGetStatus().Contains("ERROR"))
@@ -282,9 +282,9 @@ namespace Master.CommonClass
                                 {
                                     iAlarmStep = 800;
                                 }
-                                break;
+                                //break;
 
-                            case 800:
+                            //case 800:
                                 if (GlobalVariable.bautoseq_running)
                                 {
                                     if (!GlobalVariable.Scanner_Bypass)
@@ -304,9 +304,9 @@ namespace Master.CommonClass
                                 {
                                     iAlarmStep = 1000;
                                 }
-                                break;
+                                //break;
 
-                            case 900:
+                            //case 900:
                                 if (GlobalVariable.bautoseq_running)
                                 {
                                     if (!GlobalVariable.Scanner_Bypass)
@@ -326,9 +326,9 @@ namespace Master.CommonClass
                                 {
                                     iAlarmStep = 1000;
                                 }
-                                break;
+                                //break;
 
-                            case 1000:
+                            //case 1000:
                                 if (GlobalVariable.bautoseq_running)
                                 {
                                     if (!GlobalVariable.CCD_Bypass)
@@ -348,9 +348,9 @@ namespace Master.CommonClass
                                 {
                                     iAlarmStep = 1100;
                                 }
-                                break;
+                                //break;
 
-                            case 1100:
+                            //case 1100:
                                 if (GlobalVariable.bautoseq_running)
                                 {
                                     if (!GlobalVariable.CCD_Bypass)
@@ -370,9 +370,9 @@ namespace Master.CommonClass
                                 {
                                     iAlarmStep = 1200;
                                 }
-                                break;
+                                //break;
 
-                            case 1200:
+                            //case 1200:
                                 if (!GlobalVariable.Robot_Bypass)
                                 {
                                     if (ObjectList.Robot.IsConnected)
@@ -408,173 +408,173 @@ namespace Master.CommonClass
                                     }
                                 }
                                 iAlarmStep = 100;
-                                break;
+                                //break;
 
-                            case 1300:
-                                if (!GlobalVariable.CCD_Bypass)
-                                {
-                                    if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera1_Communication_Error].AlarmHappen)
-                                    {
-                                        if (!ObjectList.Camera1.CheckConnectionPingServer())
-                                        {
-                                            GlobalVariable.AlarmTrigger(ECode.Camera1_Communication_Error, true, 0);
-                                            alarm_happened = true;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        iAlarmStep = 1400;
-                                    }
-                                }
-                                else
-                                {
-                                    iAlarmStep = 1400;
-                                }
-                                iAlarmStep = 1400;
-                                break;
+                            //case 1300:
+                            //    if (!GlobalVariable.CCD_Bypass)
+                            //    {
+                            //        if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera1_Communication_Error].AlarmHappen)
+                            //        {
+                            //            if (!ObjectList.Camera1.CheckConnectionPingServer())
+                            //            {
+                            //                GlobalVariable.AlarmTrigger(ECode.Camera1_Communication_Error, true, 0);
+                            //                alarm_happened = true;
+                            //            }
+                            //        }
+                            //        else
+                            //        {
+                            //            iAlarmStep = 1400;
+                            //        }
+                            //    }
+                            //    else
+                            //    {
+                            //        iAlarmStep = 1400;
+                            //    }
+                            //    iAlarmStep = 1400;
+                            //    break;
 
-                            case 1400:
-                                if (!GlobalVariable.CCD_Bypass)
-                                {
-                                    if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera2_Communication_Error].AlarmHappen)
-                                    {
-                                        if (!ObjectList.Camera2.CheckConnectionPingServer())
-                                        {
-                                            GlobalVariable.AlarmTrigger(ECode.Camera2_Communication_Error, true, 0);
-                                            alarm_happened = true;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        iAlarmStep = 1500;
-                                    }
-                                }
-                                else
-                                {
-                                    iAlarmStep = 1500;
-                                }
-                                iAlarmStep = 1500;
-                                break;
+                            //case 1400:
+                            //    if (!GlobalVariable.CCD_Bypass)
+                            //    {
+                            //        if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera2_Communication_Error].AlarmHappen)
+                            //        {
+                            //            if (!ObjectList.Camera2.CheckConnectionPingServer())
+                            //            {
+                            //                GlobalVariable.AlarmTrigger(ECode.Camera2_Communication_Error, true, 0);
+                            //                alarm_happened = true;
+                            //            }
+                            //        }
+                            //        else
+                            //        {
+                            //            iAlarmStep = 1500;
+                            //        }
+                            //    }
+                            //    else
+                            //    {
+                            //        iAlarmStep = 1500;
+                            //    }
+                            //    iAlarmStep = 1500;
+                            //    break;
 
-                            case 1500:
-                                if (!GlobalVariable.CCD_Bypass)
-                                {
-                                    if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera3_Communication_Error].AlarmHappen)
-                                    {
-                                        if (!ObjectList.Camera3.CheckConnectionPingServer())
-                                        {
-                                            GlobalVariable.AlarmTrigger(ECode.Camera3_Communication_Error, true, 0);
-                                            alarm_happened = true;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        iAlarmStep = 1600;
-                                    }
-                                }
-                                else
-                                {
-                                    iAlarmStep = 1600;
-                                }
-                                iAlarmStep = 1600;
-                                break;
+                            //case 1500:
+                            //    if (!GlobalVariable.CCD_Bypass)
+                            //    {
+                            //        if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera3_Communication_Error].AlarmHappen)
+                            //        {
+                            //            if (!ObjectList.Camera3.CheckConnectionPingServer())
+                            //            {
+                            //                GlobalVariable.AlarmTrigger(ECode.Camera3_Communication_Error, true, 0);
+                            //                alarm_happened = true;
+                            //            }
+                            //        }
+                            //        else
+                            //        {
+                            //            iAlarmStep = 1600;
+                            //        }
+                            //    }
+                            //    else
+                            //    {
+                            //        iAlarmStep = 1600;
+                            //    }
+                            //    iAlarmStep = 1600;
+                            //    break;
 
-                            case 1600:
-                                if (!GlobalVariable.CCD_Bypass)
-                                {
-                                    if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera4_Communication_Error].AlarmHappen)
-                                    {
-                                        if (!ObjectList.Camera4.CheckConnectionPingServer())
-                                        {
-                                            GlobalVariable.AlarmTrigger(ECode.Camera4_Communication_Error, true, 0);
-                                            alarm_happened = true;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        iAlarmStep = 1700;
-                                    }
-                                }
-                                else
-                                {
-                                    iAlarmStep = 1700;
-                                }
-                                iAlarmStep = 1700;
-                                break;
+                            //case 1600:
+                            //    if (!GlobalVariable.CCD_Bypass)
+                            //    {
+                            //        if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera4_Communication_Error].AlarmHappen)
+                            //        {
+                            //            if (!ObjectList.Camera4.CheckConnectionPingServer())
+                            //            {
+                            //                GlobalVariable.AlarmTrigger(ECode.Camera4_Communication_Error, true, 0);
+                            //                alarm_happened = true;
+                            //            }
+                            //        }
+                            //        else
+                            //        {
+                            //            iAlarmStep = 1700;
+                            //        }
+                            //    }
+                            //    else
+                            //    {
+                            //        iAlarmStep = 1700;
+                            //    }
+                            //    iAlarmStep = 1700;
+                            //    break;
 
-                            case 1700:
-                                if (!GlobalVariable.CCD_Bypass)
-                                {
-                                    if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera5_Communication_Error].AlarmHappen)
-                                    {
-                                        if (!ObjectList.Camera5.CheckConnectionPingServer())
-                                        {
-                                            GlobalVariable.AlarmTrigger(ECode.Camera5_Communication_Error, true, 0);
-                                            alarm_happened = true;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        iAlarmStep = 1800;
-                                    }
-                                }
-                                else
-                                {
-                                    iAlarmStep = 1800;
-                                }
-                                iAlarmStep = 1800;
-                                break;
+                            //case 1700:
+                            //    if (!GlobalVariable.CCD_Bypass)
+                            //    {
+                            //        if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera5_Communication_Error].AlarmHappen)
+                            //        {
+                            //            if (!ObjectList.Camera5.CheckConnectionPingServer())
+                            //            {
+                            //                GlobalVariable.AlarmTrigger(ECode.Camera5_Communication_Error, true, 0);
+                            //                alarm_happened = true;
+                            //            }
+                            //        }
+                            //        else
+                            //        {
+                            //            iAlarmStep = 1800;
+                            //        }
+                            //    }
+                            //    else
+                            //    {
+                            //        iAlarmStep = 1800;
+                            //    }
+                            //    iAlarmStep = 1800;
+                            //    break;
 
-                            case 1800:
-                                if (!GlobalVariable.CCD_Bypass)
-                                {
-                                    if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera6_Communication_Error].AlarmHappen)
-                                    {
-                                        if (!ObjectList.Camera6.CheckConnectionPingServer())
-                                        {
-                                            GlobalVariable.AlarmTrigger(ECode.Camera6_Communication_Error, true, 0);
-                                            alarm_happened = true;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        iAlarmStep = 1900;
-                                    }
-                                }
-                                else
-                                {
-                                    iAlarmStep = 1900;
-                                }
-                                iAlarmStep = 1900;
-                                break;
+                            //case 1800:
+                            //    if (!GlobalVariable.CCD_Bypass)
+                            //    {
+                            //        if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera6_Communication_Error].AlarmHappen)
+                            //        {
+                            //            if (!ObjectList.Camera6.CheckConnectionPingServer())
+                            //            {
+                            //                GlobalVariable.AlarmTrigger(ECode.Camera6_Communication_Error, true, 0);
+                            //                alarm_happened = true;
+                            //            }
+                            //        }
+                            //        else
+                            //        {
+                            //            iAlarmStep = 1900;
+                            //        }
+                            //    }
+                            //    else
+                            //    {
+                            //        iAlarmStep = 1900;
+                            //    }
+                            //    iAlarmStep = 1900;
+                            //    break;
 
-                            case 1900:
-                                if (!GlobalVariable.CCD_Bypass)
-                                {
-                                    if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera7_Communication_Error].AlarmHappen)
-                                    {
-                                        if (!ObjectList.Camera7.CheckConnectionPingServer())
-                                        {
-                                            GlobalVariable.AlarmTrigger(ECode.Camera7_Communication_Error, true, 0);
-                                            alarm_happened = true;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        iAlarmStep = 100;
-                                    }
-                                }
-                                else
-                                {
-                                    iAlarmStep = 100;
-                                }
-                                iAlarmStep = 100;
-                                break;
+                            //case 1900:
+                            //    if (!GlobalVariable.CCD_Bypass)
+                            //    {
+                            //        if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.Camera7_Communication_Error].AlarmHappen)
+                            //        {
+                            //            if (!ObjectList.Camera7.CheckConnectionPingServer())
+                            //            {
+                            //                GlobalVariable.AlarmTrigger(ECode.Camera7_Communication_Error, true, 0);
+                            //                alarm_happened = true;
+                            //            }
+                            //        }
+                            //        else
+                            //        {
+                            //            iAlarmStep = 100;
+                            //        }
+                            //    }
+                            //    else
+                            //    {
+                            //        iAlarmStep = 100;
+                            //    }
+                            //    iAlarmStep = 100;
+                            //    break;
 
                         }
 
                     }
-                }
+                //}
             }
             catch (Exception ex)
             {

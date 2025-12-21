@@ -163,6 +163,7 @@ namespace Master
            , CPK
            , Static
            , Dynamic
+           , Dummy
         }
 
         public enum MachineStatus
