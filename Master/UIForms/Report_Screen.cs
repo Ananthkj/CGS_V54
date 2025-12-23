@@ -1,4 +1,6 @@
-﻿using Master;
+﻿using ExceptionLib;
+using HelperClassLib;
+using Master;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -44,6 +46,41 @@ namespace Master.UI
             //    dtpToDateMachStatus.Value = DateTime.Today;
             //    dtpToDateMacnHelth.Value = DateTime.Today;
             lblProductionHeader.Left = (tabProductionReport.ClientSize.Width - lblProductionHeader.Width) / 2;
+
+            dgvMachineStatus.AllowUserToAddRows = false;
+
+            dgvMachineHealth.AllowUserToAddRows = false;
+
+
+
+
+            dtpFromDateMachinestatus.MinDate = new DateTime(2000, 1, 1);
+            dtpFromDateMachinestatus.MaxDate = new DateTime(2050, 1, 1);
+            dtpFromDateMachinehlth.MinDate = new DateTime(2000, 1, 1);
+            dtpFromDateMachinehlth.MaxDate = new DateTime(2050, 1, 1);
+
+            dtpToDateMachinestatus.MinDate = new DateTime(2000, 1, 1);
+            dtpToDateMachinestatus.MaxDate = new DateTime(2050, 1, 1);
+            dtpToDateMachinehlth.MinDate = new DateTime(2000, 1, 1);
+            dtpToDateMachinehlth.MaxDate = new DateTime(2050, 1, 1);
+
+            dtpFromDateMachinestatus.Margin = new Padding(0);
+            dtpFromDateMachinestatus.Margin = new Padding(0);
+            dtpFromDateMachinehlth.Margin = new Padding(0);
+            dtpFromDateMachinehlth.Margin = new Padding(0);
+
+            dtpToDateMachinestatus.Margin = new Padding(0);
+            dtpToDateMachinestatus.Margin = new Padding(0);
+            dtpToDateMachinehlth.Margin = new Padding(0);
+            dtpToDateMachinehlth.Margin = new Padding(0);
+
+
+            dtpFromDateMachinestatus.Value = DateTime.Today;
+            dtpFromDateMachinehlth.Value = DateTime.Today;
+
+            dtpToDateMachinestatus.Value = DateTime.Today;
+            dtpToDateMachinehlth.Value = DateTime.Today;
+
         }
         public string MshHeader = "Production Report";
         private void dtpFromDatePrdata_ValueChanged(object sender, EventArgs e)
@@ -338,14 +375,306 @@ namespace Master.UI
             //}
         }
 
-        private void Report_Load(object sender, EventArgs e)
+        private void panel1_Paint(object sender, PaintEventArgs e)
         {
-            Report_Grid.ReadOnly = true;
+
         }
 
-        private void Report_Grid_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private async void btnloadMachineStatus_Click(object sender, EventArgs e)
         {
+            try
+            {
+                if (dtpFromDateMachinestatus.Value.Date > DateTime.Now.Date || dtpToDateMachinestatus.Value.Date > DateTime.Now.Date)
+                {
+                    MessageBox.Show("Select valid date", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                if (dtpFromDateMachinestatus.Value.Date > dtpToDateMachinestatus.Value.Date || dtpToDateMachinestatus.Value.Date < dtpFromDateMachinestatus.Value.Date)
+                {
+                    MessageBox.Show("Select valid date", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
+                String shift = "";
+                if (cmbshiftMachStatus.SelectedItem != null)
+                {
+                    shift = cmbshiftMachStatus.SelectedItem.ToString();
+                }
+
+                if (shift == string.Empty || shift == "Select")
+                {
+                    MessageBox.Show("Please Select Shift", "Alarm Report", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    //cmbShift.Focus();
+                    return;
+                }
+
+                DateTime start_time = Convert.ToDateTime(dtpFromDateMachinestatus.Text);
+                DateTime end_time = Convert.ToDateTime(dtpToDateMachinestatus.Text);
+
+                try
+                {
+                    SqlParameter[] parameters = new SqlParameter[]
+                    {
+                        new SqlParameter("@Shift", shift),
+                        new SqlParameter("@StartTime", start_time),
+                        new SqlParameter("@EndTime", end_time)
+                    };
+
+                    DataTable dt = await SqlUtility.ExecuteQueryAsync("SP_GetMachineStatusReport", parameters);
+                    dgvMachineStatus.DataSource = dt.DefaultView;
+                }
+                catch (Exception ex)
+                {
+                    Logger.WriteLog(Logger.LogType.Error, "InsertAlarmInfo", "", ex.Message, ex.ToString());
+                }
+            }
+            catch (Exception)
+            {
+
+                //throw;
+            }
+        }
+
+        private async void btnloadMachinehlth_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (dtpFromDateMachinehlth.Value.Date > DateTime.Now.Date || dtpToDateMachinehlth.Value.Date > DateTime.Now.Date)
+                {
+                    MessageBox.Show("Select valid date", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                if (dtpFromDateMachinehlth.Value.Date > dtpToDateMachinehlth.Value.Date || dtpToDateMachinehlth.Value.Date < dtpFromDateMachinehlth.Value.Date)
+                {
+                    MessageBox.Show("Select valid date", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                String shift = "";
+                if (cmbShiftMachinehlth.SelectedItem != null)
+                {
+                    shift = cmbShiftMachinehlth.SelectedItem.ToString();
+                }
+
+                if (shift == string.Empty || shift == "Select")
+                {
+                    MessageBox.Show("Please Select Shift", "Alarm Report", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    //cmbShift.Focus();
+                    return;
+                }
+
+                DateTime start_time = Convert.ToDateTime(dtpFromDateMachinehlth.Text);
+                DateTime end_time = Convert.ToDateTime(dtpToDateMachinehlth.Text);
+
+                try
+                {
+                    SqlParameter[] parameters = new SqlParameter[]
+                    {
+                        new SqlParameter("@Shift", shift),
+                        new SqlParameter("@StartTime", start_time),
+                        new SqlParameter("@EndTime", end_time)
+                    };
+
+                    DataTable dt = await SqlUtility.ExecuteQueryAsync("SP_GetMachineHealthReport", parameters);
+                    dgvMachineHealth.DataSource = dt.DefaultView;
+                }
+                catch (Exception ex)
+                {
+                    Logger.WriteLog(Logger.LogType.Error, "InsertAlarmInfo", "", ex.Message, ex.ToString());
+                }
+            }
+            catch (Exception)
+            {
+
+                //throw;
+            }
+        }
+
+        private void btnSaveMachinehlth_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (dgvMachineHealth.DataSource != null)
+                {
+
+                    DataTable dt = ((DataView)dgvMachineHealth.DataSource).Table;
+                    if (dt.Rows.Count > 0)
+                    {
+                        Thread t = new Thread((ThreadStart)(() =>
+                        {
+                            var saveFileDialog1 = new SaveFileDialog();
+                            saveFileDialog1.Filter = "csv files (*.csv)|*.csv";
+                            saveFileDialog1.Title = "Alarm Report";
+                            saveFileDialog1.FilterIndex = 2;
+                            saveFileDialog1.ShowDialog();
+                            saveFileDialog1.RestoreDirectory = true;
+                            if (saveFileDialog1.FileName.Length > 0)
+                            {
+                                writeCSV(dt, saveFileDialog1.FileName.ToString());
+                            }
+
+                        }));
+                        t.SetApartmentState(ApartmentState.STA);
+                        t.Start();
+                        t.Join();
+                    }
+                    else
+                    {
+                        MessageBox.Show("No Data Available", "Machine Health Report", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("No Data Available", "Machine Health Report", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to save alarm report");
+            }
+        }
+
+        private void writeCSV(DataTable paramDset, string fileName)
+        {
+            StreamWriter sw = new StreamWriter(fileName, false);
+            for (int i = 0; i < paramDset.Columns.Count; i++)
+            {
+                sw.Write(paramDset.Columns[i]);
+                if (i < paramDset.Columns.Count - 1)
+                {
+                    sw.Write(",");
+                }
+            }
+            sw.Write(sw.NewLine);
+            foreach (DataRow dr in paramDset.Rows)
+            {
+                for (int i = 0; i < paramDset.Columns.Count; i++)
+                {
+                    if (!Convert.IsDBNull(dr[i]))
+                    {
+                        string value = dr[i].ToString();
+                        if (value.Contains(','))
+                        {
+                            value = String.Format("\"{0}\"", value);
+                            sw.Write(value);
+                        }
+                        else
+                        {
+                            sw.Write(dr[i].ToString());
+                        }
+                    }
+                    if (i < paramDset.Columns.Count - 1)
+                    {
+                        sw.Write(",");
+                    }
+                }
+                sw.Write(sw.NewLine);
+            }
+            sw.Close();
+        }
+
+        private void btnRestMachinehlth_Click(object sender, EventArgs e)
+        {
+            try
+            {
+
+                if (cmbShiftMachinehlth.Items.Contains("All"))
+                {
+                    cmbShiftMachinehlth.SelectedItem = "All";
+                }
+                else if (cmbShiftMachinehlth.Items.Count > 0)
+                {
+                    cmbShiftMachinehlth.SelectedIndex = 0;
+                }
+
+                // Reset date pickers to today's date
+                dtpFromDateMachinehlth.Value = DateTime.Today;
+                dtpToDateMachinehlth.Value = DateTime.Today;
+
+                // Clear the DataGridView
+                dgvMachineHealth.DataSource = null;
+
+
+                cmbShiftMachinehlth.Focus();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to reset fields:\n" + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnSaveMachineStatus_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (dgvMachineStatus.DataSource != null)
+                {
+
+                    DataTable dt = ((DataView)dgvMachineStatus.DataSource).Table;
+                    if (dt.Rows.Count > 0)
+                    {
+                        Thread t = new Thread((ThreadStart)(() =>
+                        {
+                            var saveFileDialog1 = new SaveFileDialog();
+                            saveFileDialog1.Filter = "csv files (*.csv)|*.csv";
+                            saveFileDialog1.Title = "Alarm Report";
+                            saveFileDialog1.FilterIndex = 2;
+                            saveFileDialog1.ShowDialog();
+                            saveFileDialog1.RestoreDirectory = true;
+                            if (saveFileDialog1.FileName.Length > 0)
+                            {
+                                writeCSV(dt, saveFileDialog1.FileName.ToString());
+                            }
+
+                        }));
+                        t.SetApartmentState(ApartmentState.STA);
+                        t.Start();
+                        t.Join();
+                    }
+                    else
+                    {
+                        MessageBox.Show("No Data Available", "Machine Status Report", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("No Data Available", "Machine Status Report", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to save Machine Status report");
+            }
+        }
+
+        private void btnRestMachineStatus_Click(object sender, EventArgs e)
+        {
+            try
+            {
+
+                if (cmbshiftMachStatus.Items.Contains("All"))
+                {
+                    cmbshiftMachStatus.SelectedItem = "All";
+                }
+                else if (cmbshiftMachStatus.Items.Count > 0)
+                {
+                    cmbshiftMachStatus.SelectedIndex = 0;
+                }
+
+                // Reset date pickers to today's date
+                dtpFromDateMachinestatus.Value = DateTime.Today;
+                dtpToDateMachinestatus.Value = DateTime.Today;
+
+                // Clear the DataGridView
+                dgvMachineHealth.DataSource = null;
+
+
+                cmbshiftMachStatus.Focus();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to reset fields:\n" + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

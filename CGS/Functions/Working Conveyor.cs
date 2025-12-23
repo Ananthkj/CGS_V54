@@ -389,7 +389,10 @@ namespace CGS.Functions
                                         }
                                     }
 
-                                    if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Production || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.CPK)
+                                    if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun
+                                        || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Production 
+                                        || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.CPK
+                                        || GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Dummy)
                                     {
                                         if (Robo_CG_Installation.CG_Sequence_Toss || Working_Conv_Seq_Toss)
                                         {
@@ -508,7 +511,7 @@ namespace CGS.Functions
                             case 1200:
                                 if (GlobalVariable.g_bMachineMode != GlobalVariable.OperationMode.DryRun)
                                 {
-                                    if (!GlobalVariable.DI[(int)EInput.Work_Conv_Pall_Inp_Sen]) //check working conveyor entry sensor need to be add in interlock
+                                    if (GlobalVariable.DI[(int)EInput.Rolling_Conv_Pall_Ent_Pres_Sen] && GlobalVariable.DI[(int)EInput.Rolling_Conv_Pall_Inp_Sen]) //check working conveyor entry sensor need to be add in interlock
                                     {
                                         #region Logger
                                         await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 1200: Stop working conveyor based on working conveyor pallet inplace sensor", "");
@@ -532,7 +535,7 @@ namespace CGS.Functions
                                     {
                                         CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, "Working Conveyor");
                                         StepperObjects.StepperMotorObj[StepperObjects.StepperEnum.WorkingConveyor].Stop();
-                                        iWorkingConStep = 200;
+                                        iWorkingConStep = 1200;
                                     }
                                 }
                                 else

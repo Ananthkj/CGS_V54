@@ -97,6 +97,7 @@ namespace Master
         public static decimal MachineTotaltime = 0;
         public static string MachineVersion = string.Empty;
         public static string Project = string.Empty;
+        public static bool FFU_Bypass = false;
 
         public static int InputPortCfg = 0;
         public static int OutputPortCfg = 0;
@@ -111,6 +112,7 @@ namespace Master
                 retry_popup = g_xmlDoc.DocumentElement.ChildNodes[10].InnerText == "true" ? true : false;
                 MachineVersion = g_xmlDoc.DocumentElement.ChildNodes[11].InnerText;
                 Project = g_xmlDoc.DocumentElement.ChildNodes[12].InnerText;
+                FFU_Bypass = g_xmlDoc.DocumentElement.ChildNodes[13].InnerText == "true" ? true : false;
                 g_MachineName = g_xmlDoc.DocumentElement.ChildNodes[5].InnerText;
                 //Log_Path= g_xmlDoc.DocumentElement.ChildNodes[0].InnerText;
                 //if (!string.IsNullOrEmpty(SQL_ConnStr))

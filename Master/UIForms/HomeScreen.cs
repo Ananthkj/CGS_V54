@@ -285,10 +285,10 @@ namespace UI.UI_Forms
                 //txtCycletime.Text = GlobalVariable.dGlobal_Cycle_time.ToString() + " S";
 
                 txtUph.Text = "0.00";
-                double uph = 0;
+                int uph = 0;
                 if (GlobalVariable.dGlobal_Cycle_time > 0)
                 {
-                    uph = (3600 / GlobalVariable.dGlobal_Cycle_time); //GlobalVariable.dGlobal_Total_count / (GlobalVariable.dGlobal_Cycle_time / 60);
+                    uph =(int) (3600 / GlobalVariable.dGlobal_Cycle_time); //GlobalVariable.dGlobal_Total_count / (GlobalVariable.dGlobal_Cycle_time / 60);
                 }
                 txtUph.Text = uph.ToString("0.00");
 
@@ -600,7 +600,7 @@ namespace UI.UI_Forms
             {
                 if (row.IsNewRow) continue;
                 string line = string.Join(",", row.Cells.Cast<DataGridViewCell>().Select(c => c.Value?.ToString()?.Trim()));
-                ObjectList.GRR_Log.Log_FilePath("GRR",line);
+                ObjectList.GRR_Log.Log_FilePath($"GRR_{DateTime.Now.ToString("dd_MM_yyyy_")}",line);
             }
             GRR_Grid.DataSource = null;
             GlobalVariable.GRR_Data_List.Clear();

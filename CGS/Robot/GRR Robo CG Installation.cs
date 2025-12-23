@@ -779,7 +779,15 @@ namespace CGS.Robot
 
                             #region CCD trigger for CGPose2 Alignment
                             case 2300:
-                                if (CCD.CG_Pose2_Trigger("SN", GlobalVariable.Color_Code, GlobalVariable.Robot_SEQ4_Data))
+                                if (GlobalVariable.Project == "V54")
+                                {
+                                    Robot_Data = ",2,0,0,6.026,0,0,0,0,0,6.026,-1,0,0,0,0,0,0,0,0";
+                                }
+                                else if (GlobalVariable.Project == "V57")
+                                {
+                                    Robot_Data = ",3,0,0,3.357,0,0,0,0,0,3.357,-1,0,0,0,0,0,0,0,0";
+                                }
+                                if (CCD.CG_Pose2_Trigger("SN", GlobalVariable.Color_Code, GlobalVariable.Robot_SEQ4_Data, Robot_Data))
                                 {
                                     #region Logger
                                     await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 2300: CCD trigger for CGPose2 Alignment", "");
@@ -929,7 +937,15 @@ namespace CGS.Robot
 
                             #region CCD trigger for CGPose2 Alignment
                             case 2710:
-                                if (CCD.CG_Pose2_Trigger("SN", GlobalVariable.Color_Code, GlobalVariable.Robot_SEQ4_Data))
+                                if (GlobalVariable.Project == "V54")
+                                {
+                                    Robot_Data = ",2,0,0,6.026,0,0,0,0,0,6.026,-1,0,0,0,0,0,0,0,0";
+                                }
+                                else if (GlobalVariable.Project == "V57")
+                                {
+                                    Robot_Data = ",2,0,0,6.026,0,0,0,0,0,6.026,-1,0,0,0,0,0,0,0,0";
+                                }
+                                if (CCD.CG_Pose2_Trigger("SN", GlobalVariable.Color_Code, GlobalVariable.Robot_SEQ4_Data, Robot_Data))
                                 {
                                     #region Logger
                                     await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 2710: CCD trigger for CGPose2 Alignment", "");

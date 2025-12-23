@@ -23,7 +23,7 @@ namespace Master.CommonClass
 
         public abstract bool CG_Pose1_Trigger(string SN, string color, string robotdata);
 
-        public abstract bool CG_Pose2_Trigger(string SN, string color, string[] Robot_Data, string robotdata = ",2,0,0,6.026,0,0,0,0,0,6.026,-1,0,0,0,0,0,0,0,0");
+        public abstract bool CG_Pose2_Trigger(string SN, string color, string[] Robot_Data, string robotdata);
 
         public abstract bool Group_Cmd_Trigger(string SN, Group_CCD_Trigger Grp_Cmd);
 

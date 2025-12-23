@@ -723,6 +723,7 @@ namespace CGS.Functions
                                 {
                                     Rolling_Sequence_Start = false;
                                     Rolling_Sequence_Toss = false;
+                                    GlobalVariable.Rolling_Production_Log = new string[(int)Master.GlobalVariable.Production_Log.Result + 1];
                                     iRollingConStep = 100;
                                 }
                                 else
@@ -794,6 +795,7 @@ namespace CGS.Functions
 
         public static void Start_Loadcell_DAQ()
         {
+            GlobalVariable.ComObj.RefreshAISetup(true);
             _cts_Loadcell_DAQ = new CancellationTokenSource();
             Task.Run(() => Loadcell_DAQ(_cts_Loadcell_DAQ.Token));
         }

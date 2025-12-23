@@ -50,7 +50,7 @@ namespace Master.CommonClass
                         //switch (iAlarmStep)
                         //{
                         //    case 100:
-                                if (GlobalVariable.DI[(int)DIDO.EInput.FFU_Fan_Err_Fb]|| FFU_Bypass)
+                                if (GlobalVariable.DI[(int)DIDO.EInput.FFU_Fan_Err_Fb]|| GlobalVariable.FFU_Bypass)
                                 {
                                     iAlarmStep = 200;
                                 }
@@ -89,7 +89,7 @@ namespace Master.CommonClass
                                         {
                                             alarm_happened = true;
                                             CommonAlarmHandler.HandleError((int)DIDO.ECode.DriveError_Error, "Loading_Conveyor_Stepper");
-                                            break;
+                                            //break;
                                         }
                                     }
                                     iAlarmStep = 300;
@@ -151,7 +151,7 @@ namespace Master.CommonClass
                                         {
                                             alarm_happened = true;
                                             CommonAlarmHandler.HandleError((int)DIDO.ECode.DriveError_Error, "Loading_Conveyor_Stepper");
-                                            break;
+                                            //break;
                                         }
                                     }
                                     iAlarmStep = 500;
@@ -389,7 +389,7 @@ namespace Master.CommonClass
                                                 //ObjectList.RobotError.Disconnect();
                                                 //ObjectList.RobotStatus.Disconnect();
                                                 alarm_happened = true;
-                                                break;
+                                                //break;
                                             }
                                         }
                                     }
@@ -399,7 +399,7 @@ namespace Master.CommonClass
                                         {
                                             GlobalVariable.AlarmTrigger(DIDO.ECode.Robot_Communication_Error, true, 0);
                                         }
-                                        break;
+                                        //break;
                                         //if (!Robot_Reset_Sequence.Robot_Sequence_Running)
                                         //{
                                         //    CommonAlarmHandler.HandleError((int)DIDO.ECode.Communication_Error, "Robot");

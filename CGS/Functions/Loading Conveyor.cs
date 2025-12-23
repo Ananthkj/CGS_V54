@@ -84,6 +84,7 @@ namespace CGS.Functions
                                     #region Next Case
                                     iLodingConStep = 200;
                                     #endregion
+                                    #endregion
 
                                 }
                                 else
@@ -93,7 +94,6 @@ namespace CGS.Functions
                                     iLodingConStep = 950;
                                     #endregion
                                 }
-                                #endregion
                                 break;
                             #endregion
 
@@ -315,21 +315,8 @@ namespace CGS.Functions
                                 break;
                             #endregion
 
-                            #region move pallet from loading conveyor to working conveyor
-                            case 800:
-                                #region Running Log
-                                await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 800: move pallet from loading conveyor to working conveyor", "");
-                                #endregion
-                                //ObjectList.WorkingConveyor.Jog(1, GlobalVariable.g_lstAxisConfig[(int)EAxis.WorkingConveyor].AutoSpeed, GlobalVariable.g_lstAxisConfig[(int)EAxis.WorkingConveyor].Acc, GlobalVariable.g_lstAxisConfig[(int)EAxis.WorkingConveyor].DeAcc);
-                                //ObjectList.loadingConveyor.Jog(1, GlobalVariable.g_lstAxisConfig[(int)EAxis.RollingConveyor].AutoSpeed, GlobalVariable.g_lstAxisConfig[(int)EAxis.RollingConveyor].Acc, GlobalVariable.g_lstAxisConfig[(int)EAxis.RollingConveyor].DeAcc);
-                                StepperObjects.StepperMotorObj[StepperObjects.StepperEnum.LoadingConveyor].MoveForward();
-                                StepperObjects.StepperMotorObj[StepperObjects.StepperEnum.WorkingConveyor].MoveForward();
-                                iLodingConStep = 900;
-                                break;
-                            #endregion
-
                             #region Loading Conveyor Stopper Cylinder retract
-                            case 900:
+                            case 800:
                                 #region Running Log
                                 await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 900: Retract loading conveyor stopper cylinder", "");
                                 #endregion
@@ -337,14 +324,27 @@ namespace CGS.Functions
                                 //if (GlobalVariable.DI[(int)EInput.Load_Conv_Stp_Cyl_Up])
                                 //#endregion 
                                 //{
-                                    #region Action
-                                    if (!Cylinder_config.Cylinders_List[(int)Cylinder_config.Cylinders.Loading_Conveyor_Stopper_Cylinder].Cylinder_Retract())
-                                    {
+                                #region Action
+                                if (!Cylinder_config.Cylinders_List[(int)Cylinder_config.Cylinders.Loading_Conveyor_Stopper_Cylinder].Cylinder_Retract())
+                                {
                                     break;
-                                        //GlobalVariable.AlarmTrigger(DIDO.ECode.LoadingConvStopperCyl_Dn_Timeout_Error, true, 0);
-                                    }
+                                    //GlobalVariable.AlarmTrigger(DIDO.ECode.LoadingConvStopperCyl_Dn_Timeout_Error, true, 0);
+                                }
+                                iLodingConStep = 900;
                                 #endregion
                                 //}
+                                break;
+                            #endregion
+
+                            #region move pallet from loading conveyor to working conveyor
+                            case 900:
+                                #region Running Log
+                                await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 800: move pallet from loading conveyor to working conveyor", "");
+                                #endregion
+                                //ObjectList.WorkingConveyor.Jog(1, GlobalVariable.g_lstAxisConfig[(int)EAxis.WorkingConveyor].AutoSpeed, GlobalVariable.g_lstAxisConfig[(int)EAxis.WorkingConveyor].Acc, GlobalVariable.g_lstAxisConfig[(int)EAxis.WorkingConveyor].DeAcc);
+                                //ObjectList.loadingConveyor.Jog(1, GlobalVariable.g_lstAxisConfig[(int)EAxis.RollingConveyor].AutoSpeed, GlobalVariable.g_lstAxisConfig[(int)EAxis.RollingConveyor].Acc, GlobalVariable.g_lstAxisConfig[(int)EAxis.RollingConveyor].DeAcc);
+                                StepperObjects.StepperMotorObj[StepperObjects.StepperEnum.LoadingConveyor].MoveForward();
+                                StepperObjects.StepperMotorObj[StepperObjects.StepperEnum.WorkingConveyor].MoveForward();
                                 #region Next Case
                                 SW_Loading_Timeout.Restart();
                                 iLodingConStep = 1000;
@@ -369,24 +369,7 @@ namespace CGS.Functions
                             case 1000:
                                 if (GlobalVariable.g_bMachineMode != GlobalVariable.OperationMode.DryRun)
                                 {
-                                    if (!GlobalVariable.DI[(int)EInput.Load_Conv_Pall_Inp_Sen] && !GlobalVariable.DI[(int)EInput.Load_Conv_Pall_Ent_Pres_Sen])
-                                    {
-                                        #region Running Log
-                                        await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 1000: Stop loading conveyor based on loading conveyor inplace sensor", "");
-                                        #endregion
-                                        StepperObjects.StepperMotorObj[StepperObjects.StepperEnum.LoadingConveyor].Stop();
-                                        Loading_Conv_Seq_Toss = false;
-                                        Loading_Conv_Seq_Start = false;
-                                        #region Move Data from Loading Conveyor to Working Conveyor
-                                        Array.Copy(GlobalVariable.Loading_Production_Log, GlobalVariable.Working_Production_Log, GlobalVariable.Loading_Production_Log.Length); 
-                                        Array.Copy(GlobalVariable.Loading_PDCA_Log, GlobalVariable.Working_PDCA_Log, GlobalVariable.Loading_PDCA_Log.Length);
-                                        GlobalVariable.Working_Product_Info = GlobalVariable.Loading_Product_Info.Clone();
-                                        GlobalVariable.Loading_Product_Info.Clear();
-                                        #endregion
-
-                                        iLodingConStep = 100;
-                                    }
-                                    else if(GlobalVariable.DI[(int)EInput.Work_Conv_Pall_Ent_Pres_Sen] && GlobalVariable.DI[(int)EInput.Work_Conv_Pall_Inp_Sen] && GlobalVariable.DI[(int)EInput.Load_Conv_Pall_Inp_Sen])
+                                    if(GlobalVariable.DI[(int)EInput.Work_Conv_Pall_Ent_Pres_Sen] && GlobalVariable.DI[(int)EInput.Work_Conv_Pall_Inp_Sen])
                                     {
                                         #region Running Log
                                         await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 1000: Stop loading conveyor based on loading conveyor inplace sensor", "");

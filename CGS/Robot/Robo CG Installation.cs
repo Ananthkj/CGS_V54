@@ -1358,7 +1358,15 @@ namespace CGS.Robot
 
                             #region CCD trigger for CGPose2 Alignment
                             case 2300:
-                                if (CCD.CG_Pose2_Trigger(MLB_SN, GlobalVariable.Color_Code, GlobalVariable.Robot_SEQ5_Data))
+                                if (GlobalVariable.Project == "V54")
+                                {
+                                    Robot_Data = ",2,0,0,6.026,0,0,0,0,0,6.026,-1,0,0,0,0,0,0,0,0";
+                                }
+                                else if (GlobalVariable.Project == "V57")
+                                {
+                                    Robot_Data = ",3,0,0,3.357,0,0,0,0,0,3.357,-1,0,0,0,0,0,0,0,0";
+                                }
+                                if (CCD.CG_Pose2_Trigger(MLB_SN, GlobalVariable.Color_Code, GlobalVariable.Robot_SEQ5_Data, Robot_Data))
                                 {
                                     #region Logger
                                     await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 2300: CCD trigger for CGPose2 Alignment", "");
@@ -1389,12 +1397,12 @@ namespace CGS.Robot
                                             if (Robot.Closed_Loop_Check(GlobalVariable.Robot_SEQ5_Data, GlobalVariable.CG_Pose2_Data))
                                             {
                                                 Robot_Ready_To_Install = true;
-                                                Master.Robot.Robot_Ready_To_Install = "_1_0_0_0_0_0_0";
+                                                Robot_Master.Robot_Ready_To_Install = "_1_0_0_0_0_0_0";
                                             }
                                             else
                                             {
                                                 Robot_Ready_To_Install = false;
-                                                Master.Robot.Robot_Ready_To_Install = "_0_0_0_0_0_0_0";
+                                                Robot_Master.Robot_Ready_To_Install = "_0_0_0_0_0_0_0";
                                             }
                                         }
                                         else
@@ -1613,7 +1621,15 @@ namespace CGS.Robot
 
                             #region CCD trigger for CGPose2 Alignment
                             case 2710:
-                                if (CCD.CG_Pose2_Trigger(MLB_SN, GlobalVariable.Color_Code, GlobalVariable.Robot_SEQ5_Data, ",3,0,0,0.3,0,0,0,0,0,0.3,-1,0,0,0,0,0,0,0,0"))
+                                if (GlobalVariable.Project == "V54")
+                                {
+                                    Robot_Data = ",3,0,0,0.3,0,0,0,0,0,0.3,-1,0,0,0,0,0,0,0,0";
+                                }
+                                else if (GlobalVariable.Project == "V57")
+                                {
+                                    Robot_Data = ",3,0,0,0.4,0,0,0,0,0,0.3,-1,0,0,0,0,0,0,0,0";
+                                }
+                                if (CCD.CG_Pose2_Trigger(MLB_SN, GlobalVariable.Color_Code, GlobalVariable.Robot_SEQ5_Data, Robot_Data))
                                 {
                                     #region Logger
                                     await Logger.WriteLogasTask(Logger.LogType.Running, ModuleName, StationName, "Step 2710: CCD trigger for CGPose2 Alignment", "");

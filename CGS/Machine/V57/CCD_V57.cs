@@ -145,12 +145,14 @@ namespace CGS.Machine.V57
                 if (ObjectList.CCD1.Send(command))
                 {
                     ObjectList.CCD_Log.Log("Send : "+command);
+                    robotdata = string.Empty;
                     return true;
                 }
                 else
                 {
                     CommonAlarmHandler.HandleError((int)DIO.DIDO.ECode.Communication_Error, "Cognex_Server1");
                 }
+                robotdata = string.Empty;
                 return false;
             }
             else

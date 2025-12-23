@@ -60,7 +60,7 @@ namespace Master.CommonClass
                                         else
                                         {
                                             iSafetyStep = 200;
-                                            break;
+                                            //break;
                                         }
                                         if (GlobalVariable.Machine_State == GlobalVariable.MachineStatus.Running || GlobalVariable.bautoseq_running)
                                         {
@@ -111,7 +111,7 @@ namespace Master.CommonClass
                                     else
                                     {
                                         iSafetyStep = 200;
-                                        break;
+                                        //break;
                                     }
                                     if (GlobalVariable.Machine_State == GlobalVariable.MachineStatus.Running || GlobalVariable.bautoseq_running)
                                     {

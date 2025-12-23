@@ -936,14 +936,17 @@ namespace UIForms
                     {
                         if (!CB_Safety.Checked)
                         {
-                            string actstatus = "";
-                            double ActPvel = 0;
-                            double ActPos_Z = 0;
-                            ObjectList.Rolling_gantry_Z.GetCurrentPos(out ActPos_Z, out actstatus, out ActPvel);
-                            if (!(Math.Abs(GlobalVariable.Receipe_Pressing_Z[(int)GlobalVariable.Rolling_Pos.SafePosition] - ActPos_Z) <= 0.01))
+                            if (ServoAxis == ObjectList.Rolling_gantry_X || ServoAxis == ObjectList.Rolling_gantry_Y)
                             {
-                                MessageBox.Show("Unsafe to Move");
-                                return;
+                                string actstatus = "";
+                                double ActPvel = 0;
+                                double ActPos_Z = 0;
+                                ObjectList.Rolling_gantry_Z.GetCurrentPos(out ActPos_Z, out actstatus, out ActPvel);
+                                if (!(Math.Abs(GlobalVariable.Receipe_Pressing_Z[(int)GlobalVariable.Rolling_Pos.SafePosition] - ActPos_Z) <= 0.01))
+                                {
+                                    MessageBox.Show("Unsafe to Move");
+                                    return;
+                                }
                             }
                         }
                     }

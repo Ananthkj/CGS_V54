@@ -786,6 +786,10 @@ namespace UI.UI_Forms
                 {
                     message = "Do you want to stop Production sequence?";
                 }
+                else if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.Dummy)
+                {
+                    message = "Do you want to stop FAT+ sequence?";
+                }
                 else if (GlobalVariable.g_bMachineMode == GlobalVariable.OperationMode.DryRun)
                 {
                     message = "Do you want to stop Dryrun sequence?";
