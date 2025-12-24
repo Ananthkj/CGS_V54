@@ -119,7 +119,7 @@ namespace Master.CommonClass
                                         if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.DriveError_Error].AlarmHappen)
                                         {
                                             alarm_happened = true;
-                                            CommonAlarmHandler.HandleError((int)DIDO.ECode.DriveError_Error, "Loading_Conveyor_Stepper");
+                                            CommonAlarmHandler.HandleError((int)DIDO.ECode.DriveError_Error, "Working_Conveyor_Stepper");
                                             //break;
                                         }
                                     }
@@ -150,7 +150,7 @@ namespace Master.CommonClass
                                         if (!GlobalVariable.g_lstAlarmInfo[(int)ECode.DriveError_Error].AlarmHappen)
                                         {
                                             alarm_happened = true;
-                                            CommonAlarmHandler.HandleError((int)DIDO.ECode.DriveError_Error, "Loading_Conveyor_Stepper");
+                                            CommonAlarmHandler.HandleError((int)DIDO.ECode.DriveError_Error, "Rolling_Conveyor_Stepper");
                                             //break;
                                         }
                                     }
