@@ -72,7 +72,7 @@ namespace Master.CommonClass
                                     GlobalVariable.DIDO.WriteOPS(true, (int)DIDO.EOutput.RBT_universal_output_5);
                                     Vacuum_FB_confirmation = true;
                                 }
-                                else if (!GlobalVariable.DI[(int)DIDO.EInput.Robot_vaccum_detection_1] && !GlobalVariable.DI[(int)DIDO.EInput.Robot_vaccum_detection_2])
+                                else if (!GlobalVariable.DI[(int)DIDO.EInput.Robot_vaccum_detection_1] || !GlobalVariable.DI[(int)DIDO.EInput.Robot_vaccum_detection_2])
                                 {
                                     GlobalVariable.DIDO.WriteOPS(false, (int)DIDO.EOutput.RBT_universal_output_5);
                                     Vacuum_FB_confirmation = false;
