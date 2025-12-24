@@ -241,7 +241,8 @@ namespace CGS.Functions
                                 }
                                 else
                                 {
-                                    CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Y.ToString());
+                                    if (GlobalVariable.Machine_State != GlobalVariable.MachineStatus.Error)
+                                        CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Y.ToString());
                                 }
                                 //IO_Stepper_Config.ConvStepperMotorObj[IO_Stepper_Config.EConvStepper.UnLoadingConveyor].Forward();
                                 break;
@@ -261,7 +262,8 @@ namespace CGS.Functions
                                 }
                                 else
                                 {
-                                    CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Z.ToString());
+                                    if (GlobalVariable.Machine_State != GlobalVariable.MachineStatus.Error)
+                                        CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Z.ToString());
                                 }
                                 break;
                             #endregion
@@ -278,7 +280,8 @@ namespace CGS.Functions
                                 }
                                 else
                                 {
-                                    CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_X.ToString());
+                                    if (GlobalVariable.Machine_State != GlobalVariable.MachineStatus.Error)
+                                        CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_X.ToString());
                                 }
                                 break;
                             #endregion
@@ -295,7 +298,8 @@ namespace CGS.Functions
                                 }
                                 else
                                 {
-                                    CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_X.ToString());
+                                    if (GlobalVariable.Machine_State != GlobalVariable.MachineStatus.Error)
+                                        CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_X.ToString());
                                 }
                                 break;
                             #endregion
@@ -332,7 +336,8 @@ namespace CGS.Functions
                                 }
                                 else
                                 {
-                                    CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_X.ToString());
+                                    if (GlobalVariable.Machine_State != GlobalVariable.MachineStatus.Error)
+                                        CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_X.ToString());
                                 }
                                 break;
                             #endregion
@@ -349,7 +354,8 @@ namespace CGS.Functions
                                 }
                                 else
                                 {
-                                    CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Z.ToString());
+                                    if (GlobalVariable.Machine_State != GlobalVariable.MachineStatus.Error)
+                                        CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Z.ToString());
                                 }
                                 break;
                             #endregion
@@ -384,7 +390,8 @@ namespace CGS.Functions
                                 }
                                 else
                                 {
-                                    CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Z.ToString());
+                                    if (GlobalVariable.Machine_State != GlobalVariable.MachineStatus.Error)
+                                        CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Z.ToString());
                                 }
                                 break;
                             #endregion
@@ -400,7 +407,8 @@ namespace CGS.Functions
                                 }
                                 else
                                 {
-                                    CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Y.ToString());
+                                    if (GlobalVariable.Machine_State != GlobalVariable.MachineStatus.Error)
+                                        CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Y.ToString());
                                 }
                                 break;
                             #endregion
@@ -418,7 +426,8 @@ namespace CGS.Functions
                                 }
                                 else
                                 {
-                                    CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Y.ToString());
+                                    if (GlobalVariable.Machine_State != GlobalVariable.MachineStatus.Error)
+                                        CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Y.ToString());
                                 }
                                 break;
                             #endregion
@@ -478,7 +487,8 @@ namespace CGS.Functions
                                 }
                                 else
                                 {
-                                    CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Y.ToString());
+                                    if (GlobalVariable.Machine_State != GlobalVariable.MachineStatus.Error)
+                                        CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Y.ToString());
                                 }
                                 break;
                             #endregion
@@ -495,7 +505,8 @@ namespace CGS.Functions
                                 }
                                 else
                                 {
-                                    CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Y.ToString());
+                                    if (GlobalVariable.Machine_State != GlobalVariable.MachineStatus.Error)
+                                        CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_Y.ToString());
                                 }
                                 break;
                             #endregion
@@ -728,7 +739,8 @@ namespace CGS.Functions
                                 }
                                 else
                                 {
-                                    CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_X.ToString());
+                                    if (GlobalVariable.Machine_State != GlobalVariable.MachineStatus.Error)
+                                        CommonAlarmHandler.HandleError((int)ECode.MoveTimeout_Error, EAxis.Rolling_gantry_X.ToString());
                                 }
                                 break;
                         }

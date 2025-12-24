@@ -80,7 +80,44 @@ namespace CGS.Homing
                                     ObjectList.CGScanner.ConnectAsync();
                                 }
                             }
-                            iHomingStep = 7;
+                            SW_Homing_Timeout.Restart();
+                            iHomingStep = 6;
+                            break;
+
+                        case 6:
+                            if (!GlobalVariable.Scanner_Bypass)
+                            {
+                                if (!ObjectList.PalletScanner.IsConnected)
+                                {
+                                    if (SW_Homing_Timeout.ElapsedMilliseconds > 5000)
+                                    {
+                                        CommonAlarmHandler.HandleError((int)DIDO.ECode.Communication_Error, "Pallet_Scanner"); 
+                                        Stop_HomingConvSeq();
+                                        if (!ObjectList.CGScanner.IsConnected)
+                                        {
+                                            CommonAlarmHandler.HandleError((int)DIDO.ECode.Communication_Error, "CG_Scanner");
+                                        }
+                                    }
+                                }
+                                if (!ObjectList.CGScanner.IsConnected)
+                                {
+                                    if (SW_Homing_Timeout.ElapsedMilliseconds > 5000)
+                                    {
+                                        CommonAlarmHandler.HandleError((int)DIDO.ECode.Communication_Error, "CG_Scanner");
+                                        if (!ObjectList.PalletScanner.IsConnected)
+                                        {
+                                            CommonAlarmHandler.HandleError((int)DIDO.ECode.Communication_Error, "Pallet_Scanner");
+                                            Stop_HomingConvSeq();
+                                        }
+                                    }
+                                }
+                                if(ObjectList.PalletScanner.IsConnected && ObjectList.CGScanner.IsConnected)
+                                {
+                                    iHomingStep = 7;
+                                    break;
+                                }
+                                break;
+                            }
                             break;
 
                         case 7:
