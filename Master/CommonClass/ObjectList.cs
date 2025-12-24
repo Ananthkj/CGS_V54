@@ -27,6 +27,7 @@ public static class ObjectList
         Driver_error = (int)DIDO.ECode.DriveError_Error,
         TimeOut_error = (int)DIDO.ECode.MoveTimeout_Error,
         Disable_error = (int)DIDO.ECode.Disable_Error,
+        Homing_Timeout_error = (int)DIDO.ECode.Homing_TimeOut_Error,
     };
     //For Servo
     public static Advantech_PCIE Rolling_gantry_X = new Advantech_PCIE((int)DIO.DIDO.EAxis.Rolling_gantry_X, "Rolling_gantry_X", GlobalVariable.g_lstAxisConfig[(int)DIO.DIDO.EAxis.Rolling_gantry_X].pulse_mm, ServoEcodes);

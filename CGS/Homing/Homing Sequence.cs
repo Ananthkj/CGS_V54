@@ -274,6 +274,7 @@ namespace CGS.Homing
                                     }
                                     else
                                     {
+                                        ObjectList.Rolling_gantry_Z.Stop();
                                         Stop_HomingConvSeq();
                                     }
                                 }
@@ -336,11 +337,13 @@ namespace CGS.Homing
                                     }
                                     else
                                     {
+                                        ObjectList.Rolling_gantry_X.Stop();
                                         Stop_HomingConvSeq();
                                     }
                                 }
                                 else
                                 {
+                                    ObjectList.Rolling_gantry_Y.Stop();
                                     Stop_HomingConvSeq();
                                 }
                              
