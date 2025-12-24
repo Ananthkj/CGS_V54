@@ -393,7 +393,7 @@ namespace UI.UI_Forms
             string position = string.Empty;
             if (GlobalVariable.g_CardInitSucc)
             {
-                for (int i = 0; i < ((int)ObjectList.MotorObj.Count); i++)
+                for (int i = 0; i < ((int)ObjectList.MotorObj.Count/* - StepperObjects.StepperMotorObj.Count*/); i++)
                 {
                     ServoAxis = ObjectList.MotorObj[i];
                     position = position+ Enum.GetValues(typeof(EAxis)).GetValue(i).ToString() + ": "+ServoAxis.GetCurrentPosition().ToString("F2")+ "         ";
@@ -401,7 +401,7 @@ namespace UI.UI_Forms
             }
             else
             {
-                for (int i = 0; i < ((int)ObjectList.MotorObj.Count); i++)
+                for (int i = 0; i < ((int)ObjectList.MotorObj.Count/* - StepperObjects.StepperMotorObj.Count*/); i++)
                 {
                     ServoAxis = ObjectList.MotorObj[i];
                     position = position + Enum.GetValues(typeof(EAxis)).GetValue(i).ToString() + ": " + "0.00         ";

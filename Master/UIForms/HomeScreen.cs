@@ -284,13 +284,13 @@ namespace UI.UI_Forms
                 txtyYeldcnt.Text = Math.Round(GlobalVariable.dGlobal_Yield_Count, 2) + " %";
                 //txtCycletime.Text = GlobalVariable.dGlobal_Cycle_time.ToString() + " S";
 
-                txtUph.Text = "0.00";
+                txtUph.Text = "0";
                 int uph = 0;
                 if (GlobalVariable.dGlobal_Cycle_time > 0)
                 {
                     uph =(int) (3600 / GlobalVariable.dGlobal_Cycle_time); //GlobalVariable.dGlobal_Total_count / (GlobalVariable.dGlobal_Cycle_time / 60);
                 }
-                txtUph.Text = uph.ToString("0.00");
+                txtUph.Text = uph.ToString("");
 
 
                 lblShift.Text = GlobalVariable.CurrentShift;
