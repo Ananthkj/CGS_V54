@@ -118,6 +118,7 @@ namespace CGS.Homing
                                 }
                                 break;
                             }
+                            iHomingStep = 7;
                             break;
 
                         case 7:
