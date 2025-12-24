@@ -103,11 +103,11 @@ namespace CGS.Homing
                                 {
                                     if (SW_Homing_Timeout.ElapsedMilliseconds > 5000)
                                     {
+                                        Stop_HomingConvSeq();
                                         CommonAlarmHandler.HandleError((int)DIDO.ECode.Communication_Error, "CG_Scanner");
                                         if (!ObjectList.PalletScanner.IsConnected)
                                         {
                                             CommonAlarmHandler.HandleError((int)DIDO.ECode.Communication_Error, "Pallet_Scanner");
-                                            Stop_HomingConvSeq();
                                         }
                                     }
                                 }

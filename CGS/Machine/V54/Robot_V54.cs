@@ -30,6 +30,7 @@ namespace CGS.Machine.V54
                     return true;
                 }
                 ObjectList.Robot.ClearRcvdDta();
+                ObjectList.RobotError.ClearRcvdDta();
                 switch (Mode)
                 {
                     case RobotSequence.SEQ1:

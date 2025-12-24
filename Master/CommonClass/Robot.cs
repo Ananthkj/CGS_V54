@@ -258,6 +258,7 @@ namespace Master
                     RoboSelectionMode = 0;
                 }
                 ObjectList.Robot.ClearRcvdDta();
+                ObjectList.RobotError.ClearRcvdDta();
                 switch (Mode)
                 {
                     case RobotMode.Initialize:
@@ -488,6 +489,7 @@ namespace Master
                     return true;
                 }
                 ObjectList.Robot.ClearRcvdDta();
+                ObjectList.RobotError.ClearRcvdDta();
                 switch (Mode)
                 {
                     case RobotSequence.SEQ1:

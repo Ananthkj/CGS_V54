@@ -127,7 +127,7 @@ namespace DynamicCylinders
             {
                 if (configEnum == Cylinder_config.Cylinders.Working_Conveyor_Pallet_Lifting_Cylinder)
                 {
-                    if (GlobalVariable.DI[(int)DIDO.EInput.Work_Conv_CG_Open_Cyl_FW])
+                    if (GlobalVariable.DI[(int)DIDO.EInput.Work_Conv_CG_Open_Cyl_FW] || !GlobalVariable.DI[(int)DIDO.EInput.Work_Conv_CG_Bottom_Cyl_BW])
                     {
                         MessageBox.Show("Work_Conv_CG_Open_Cyl is not in Home!!");
                         return;
