@@ -674,7 +674,7 @@ namespace CGS.Functions
                                             }
                                             else
                                             {
-                                                GlobalVariable.HomeScreen_Production.RemoveAt(0);
+                                                GlobalVariable.HomeScreen_Production.RemoveAt(GlobalVariable.HomeScreen_Production.Count-1);
                                                 GlobalVariable.HomeScreen_Production.Insert(0, (string[])GlobalVariable.Rolling_Production_Log.Clone());
                                             }
                                             HomeScreen.UITrigger.UpdateProduction = true;
