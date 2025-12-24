@@ -268,8 +268,14 @@ namespace CGS.Homing
                                 if (!(ObjectList.Rolling_gantry_X.GetCurrentPosition() < -35))
                                 {
                                     ObjectList.Rolling_gantry_Z.Set_Home_Vel(GlobalVariable.g_lstAxisConfig[(int)EAxis.Rolling_gantry_Z].HomingSpeed, GlobalVariable.g_lstAxisConfig[(int)EAxis.Rolling_gantry_Z].Acc, GlobalVariable.g_lstAxisConfig[(int)EAxis.Rolling_gantry_Z].DeAcc);
-                                    ObjectList.Rolling_gantry_Z.ManulHoming(Advantech.Motion.HomeDir.NegDir);
-                                    iHomingStep = 30;
+                                    if(await ObjectList.Rolling_gantry_Z.ManulHoming(Advantech.Motion.HomeDir.NegDir))
+                                    {
+                                        iHomingStep = 30;
+                                    }
+                                    else
+                                    {
+                                        Stop_HomingConvSeq();
+                                    }
                                 }
                                 else
                                 {
@@ -321,10 +327,23 @@ namespace CGS.Homing
                                 //ObjectList.Rolling_gantry_X.Stop();
                                 //await Task.Delay(100);
                                 ObjectList.Rolling_gantry_Y.Set_Home_Vel(GlobalVariable.g_lstAxisConfig[(int)EAxis.Rolling_gantry_Y].HomingSpeed, GlobalVariable.g_lstAxisConfig[(int)EAxis.Rolling_gantry_Y].Acc, GlobalVariable.g_lstAxisConfig[(int)EAxis.Rolling_gantry_Y].DeAcc);
-                                ObjectList.Rolling_gantry_Y.ManulHoming(Advantech.Motion.HomeDir.NegDir);
-                                ObjectList.Rolling_gantry_X.Set_Home_Vel(GlobalVariable.g_lstAxisConfig[(int)EAxis.Rolling_gantry_X].HomingSpeed, GlobalVariable.g_lstAxisConfig[(int)EAxis.Rolling_gantry_X].Acc, GlobalVariable.g_lstAxisConfig[(int)EAxis.Rolling_gantry_X].DeAcc);
-                                ObjectList.Rolling_gantry_X.ManulHoming(Advantech.Motion.HomeDir.PosiDir);
-                                iHomingStep = 50;
+                                if (await ObjectList.Rolling_gantry_Y.ManulHoming(Advantech.Motion.HomeDir.NegDir))
+                                {
+                                    ObjectList.Rolling_gantry_X.Set_Home_Vel(GlobalVariable.g_lstAxisConfig[(int)EAxis.Rolling_gantry_X].HomingSpeed, GlobalVariable.g_lstAxisConfig[(int)EAxis.Rolling_gantry_X].Acc, GlobalVariable.g_lstAxisConfig[(int)EAxis.Rolling_gantry_X].DeAcc);
+                                    if(await ObjectList.Rolling_gantry_X.ManulHoming(Advantech.Motion.HomeDir.PosiDir))
+                                    {
+                                        iHomingStep = 50;
+                                    }
+                                    else
+                                    {
+                                        Stop_HomingConvSeq();
+                                    }
+                                }
+                                else
+                                {
+                                    Stop_HomingConvSeq();
+                                }
+                             
                             }
                             else
                             {
