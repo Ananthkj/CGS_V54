@@ -64,23 +64,43 @@ namespace Master.CommonClass
                                         }
                                         if (GlobalVariable.Machine_State == GlobalVariable.MachineStatus.Running || GlobalVariable.bautoseq_running)
                                         {
-                                            CGS.Functions.Loading_Conveyor.Stop_LoadingConvSeq();
-                                            CGS.Functions.Working_Conveyor.Stop_WorkingConvSeq();
-                                            CGS.Robot.Robo_CG_Installation.Stop_Robot_CG_Install_Seq();
-                                            CGS.Functions.Rolling_Conveyor.Stop_RollingConvSeq();
-                                            CGS.Homing.Homing_Sequence.Stop_HomingConvSeq();
-                                            CGS.Calibration.CCD_Dynamic.Stop_CCDDynamicSeq();
-                                            CGS.Calibration.CCD_Static.Stop_CCDStaticSeq();
-                                            //Robot_Reset_Sequence.Start_Robot_Reset();
-                                        }
-                                        GlobalVariable.bautoseq_running = false;
-                                        CGS.Calibration.Roller_Calibration.Stop_RollingCalibSeq();
-                                        CGS.Homing.Homing_Sequence.Stop_HomingConvSeq();
-                                        CGS.Calibration.RoboVisionCalib_Seq.Stop_RoboVisionCalibSeq();
-                                        Robot_Reset_Sequence.Stop_Robot_Reset();
-                                        GlobalVariable.b_gHoming = false;
-                                        emergency_pressed = true;
-                                        safety_error = true;
+
+                                            GlobalVariable.b_gPause = true;
+
+                                            GlobalVariable.DIDO.WriteOPS(true, (int)EOutput.Robot_Pause_CMD);
+                                            GlobalVariable.DIDO.WriteOPS(false, (int)EOutput.Robot_Continue_CMD);
+
+                                            ObjectList.Rolling_gantry_X.PauseAxis();
+                                            ObjectList.Rolling_gantry_Y.PauseAxis();
+                                            ObjectList.Rolling_gantry_Z.PauseAxis();
+
+                                            GlobalVariable.Machine_State = GlobalVariable.MachineStatus.Pause;
+
+
+                                    //CGS.Functions.Loading_Conveyor.Stop_LoadingConvSeq();
+                                    //CGS.Functions.Working_Conveyor.Stop_WorkingConvSeq();
+                                    //CGS.Robot.Robo_CG_Installation.Stop_Robot_CG_Install_Seq();
+                                    //CGS.Robot.GRR_Robo_CG_Installation.Stop_Robot_CG_Install_GRR_Seq();
+                                    //CGS.Functions.Rolling_Conveyor.Stop_RollingConvSeq();
+                                    //CGS.Homing.Homing_Sequence.Stop_HomingConvSeq();
+                                    //CGS.Calibration.CCD_Dynamic.Stop_CCDDynamicSeq();
+                                    //CGS.Calibration.CCD_Static.Stop_CCDStaticSeq();
+                                    //Robot_Reset_Sequence.Start_Robot_Reset();
+                                }
+
+                                //GlobalVariable.bautoseq_running = false;
+                                //CGS.Calibration.Roller_Calibration.Stop_RollingCalibSeq();
+                                //CGS.Homing.Homing_Sequence.Stop_HomingConvSeq();
+                                //CGS.Calibration.RoboVisionCalib_Seq.Stop_RoboVisionCalibSeq();
+                                //Robot_Reset_Sequence.Stop_Robot_Reset();
+                                //GlobalVariable.b_gHoming = false;
+                                //emergency_pressed = true;
+                                //safety_error = true;
+
+
+                                GlobalVariable.bautoseq_running = false;
+                                emergency_pressed = true;
+                                safety_error = true;
                                     }
                                 }
                                 else
@@ -115,22 +135,20 @@ namespace Master.CommonClass
                                     }
                                     if (GlobalVariable.Machine_State == GlobalVariable.MachineStatus.Running || GlobalVariable.bautoseq_running)
                                     {
-                                        CGS.Functions.Loading_Conveyor.Stop_LoadingConvSeq();
-                                        CGS.Functions.Working_Conveyor.Stop_WorkingConvSeq();
-                                        CGS.Robot.Robo_CG_Installation.Stop_Robot_CG_Install_Seq();
-                                        CGS.Robot.GRR_Robo_CG_Installation.Stop_Robot_CG_Install_GRR_Seq();
-                                        CGS.Functions.Rolling_Conveyor.Stop_RollingConvSeq();
-                                        CGS.Homing.Homing_Sequence.Stop_HomingConvSeq();
-                                        CGS.Calibration.CCD_Dynamic.Stop_CCDDynamicSeq();
-                                        CGS.Calibration.CCD_Static.Stop_CCDStaticSeq();
-                                        //Robot_Reset_Sequence.Start_Robot_Reset();
-                                    }
+
+                                        GlobalVariable.b_gPause = true;
+
+                                        GlobalVariable.DIDO.WriteOPS(true, (int)EOutput.Robot_Pause_CMD);
+                                        GlobalVariable.DIDO.WriteOPS(false, (int)EOutput.Robot_Continue_CMD);
+
+                                        ObjectList.Rolling_gantry_X.PauseAxis();
+                                        ObjectList.Rolling_gantry_Y.PauseAxis();
+                                        ObjectList.Rolling_gantry_Z.PauseAxis();
+
+                                        GlobalVariable.Machine_State = GlobalVariable.MachineStatus.Pause;
+
+                            }
                                     GlobalVariable.bautoseq_running = false;
-                                    CGS.Calibration.Roller_Calibration.Stop_RollingCalibSeq();
-                                    CGS.Homing.Homing_Sequence.Stop_HomingConvSeq();
-                                    CGS.Calibration.RoboVisionCalib_Seq.Stop_RoboVisionCalibSeq();
-                                    Robot_Reset_Sequence.Stop_Robot_Reset();
-                                    GlobalVariable.b_gHoming = false;
                                     emergency_pressed = true;
                                     safety_error = true;
                                 }

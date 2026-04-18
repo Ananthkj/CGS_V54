@@ -49,8 +49,60 @@ namespace Master.CommonClass
                         //switch (iPushButtonStep)
                         //{
                         //    case 100:
+
+
                         if (GlobalVariable.DI[(int)EInput.Str_Pb])
                         {
+
+                            if (GlobalVariable.Machine_State == GlobalVariable.MachineStatus.Pause)
+                            {
+                                #region Resume Logic
+                                await Logger.WriteLogasTask(Logger.LogType.Running, "Push_Button_Sequence", "Push_Button_Monitor", "Auto Sequence Resumed", "");
+
+                                GlobalVariable.DIDO.WriteOPS(true, (int)EOutput.Str_Pb_Ind);
+                                GlobalVariable.DIDO.WriteOPS(false, (int)EOutput.Rst_Pb_Ind);
+                                GlobalVariable.DIDO.WriteOPS(false, (int)EOutput.Stp_Pb_Ind);
+
+                                GlobalVariable.b_gPause = false;
+
+                                GlobalVariable.DIDO.WriteOPS(false, (int)EOutput.Robot_Pause_CMD);
+                                GlobalVariable.DIDO.WriteOPS(true, (int)EOutput.Robot_Continue_CMD);
+                                Thread.Sleep(100);
+                                GlobalVariable.DIDO.WriteOPS(false, (int)EOutput.Robot_Continue_CMD);
+
+                                ObjectList.Rolling_gantry_X.ResumeAxis();
+                                ObjectList.Rolling_gantry_Y.ResumeAxis();
+                                ObjectList.Rolling_gantry_Z.ResumeAxis();
+
+                                // Restart timers
+                                if (GlobalVariable.g_bMachineMode == OperationMode.Dynamic)
+                                    CGS.Calibration.CCD_Dynamic.SW_Timeout.Start();
+                                else if (GlobalVariable.g_bMachineMode == OperationMode.Static)
+                                    CGS.Calibration.CCD_Static.SW_Timeout.Start();
+                                else if (GlobalVariable.g_bMachineMode == OperationMode.Production
+                                      || GlobalVariable.g_bMachineMode == OperationMode.CPK
+                                      || GlobalVariable.g_bMachineMode == OperationMode.DryRun
+                                      || GlobalVariable.g_bMachineMode == OperationMode.Dummy)
+                                {
+                                    CGS.Functions.Loading_Conveyor.SW_Loading_Timeout.Start();
+                                    CGS.Functions.Working_Conveyor.SW_Working_Timeout.Start();
+                                    CGS.Functions.Rolling_Conveyor.SW_Exit_Timeout.Start();
+                                    CGS.Robot.Robo_CG_Installation.SW_CGTimeout.Start();
+                                }
+                                else if (GlobalVariable.g_bMachineMode == OperationMode.GRR)
+                                {
+                                    CGS.Functions.Loading_Conveyor.SW_Loading_Timeout.Start();
+                                    CGS.Functions.Working_Conveyor.SW_Working_Timeout.Start();
+                                    CGS.Functions.Rolling_Conveyor.SW_Exit_Timeout.Start();
+                                    CGS.Robot.GRR_Robo_CG_Installation.SW_CGTimeout.Start();
+                                }
+
+                                GlobalVariable.Machine_State = GlobalVariable.MachineStatus.Running;
+                                return;
+                                #endregion
+                            }
+
+
                             if (!bhomeseq_running)
                             {
                                 if (GlobalVariable.Machine_State != GlobalVariable.MachineStatus.Running)
@@ -255,7 +307,7 @@ namespace Master.CommonClass
                                 StepperObjects.StepperMotorObj[StepperObjects.StepperEnum.RollingConveyor].StepperON();
                             }
                             //GlobalVariable.ComObj.ResetAxisError_All_Axis();
-                            if (GlobalVariable.Machine_State == GlobalVariable.MachineStatus.Running)
+                            if (GlobalVariable.Machine_State == GlobalVariable.MachineStatus.Running || GlobalVariable.Machine_State == GlobalVariable.MachineStatus.Pause)
                             {
                                 GlobalVariable.b_gPause = true;
                                 GlobalVariable.DIDO.WriteOPS(true, (int)EOutput.Robot_Pause_CMD);

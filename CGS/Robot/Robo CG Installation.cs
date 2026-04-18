@@ -486,7 +486,11 @@ namespace CGS.Robot
                                         retrigger_count = 0;
                                         GlobalVariable.Working_Production_Log[(int)GlobalVariable.Production_Log.Display_SN] = ObjectList.CGScanner.Receive().Trim();
                                         GlobalVariable.Working_PDCA_Log[(int)SFC_PDCA.AE_Parameters.Display_SN] = ObjectList.CGScanner.Receive().Trim();
-                                        iRobotStep = 900;
+                                        if(GlobalVariable.SFC_PDCA_Bypass)
+                                            iRobotStep = 900;
+                                        else
+                                            iRobotStep = 810;
+
                                     }
                                     else if (SW_CGTimeout.ElapsedMilliseconds > GlobalVariable.Scanner_Timeout)
                                     {
@@ -537,6 +541,8 @@ namespace CGS.Robot
                             #endregion
 
                             #region SFC
+
+                          
 
                             #region SFC query send for MLB SN
                             //If SFC data is not recieved then it has to be tossed

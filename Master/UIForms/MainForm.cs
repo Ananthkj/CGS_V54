@@ -1027,6 +1027,11 @@ namespace UI.UI_Forms
                 MessageBox.Show("Application Didn't Close Properly : " + ex);
             }
         }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 
 

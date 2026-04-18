@@ -71,8 +71,9 @@ namespace UI.UI_Forms
             this.panel5.Controls.Add(this.pictureBox1);
             this.panel5.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel5.Location = new System.Drawing.Point(0, 0);
+            this.panel5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(1025, 40);
+            this.panel5.Size = new System.Drawing.Size(1367, 49);
             this.panel5.TabIndex = 56;
             // 
             // TimerLabel
@@ -81,9 +82,10 @@ namespace UI.UI_Forms
             this.TimerLabel.BackColor = System.Drawing.Color.Black;
             this.TimerLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.TimerLabel.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.TimerLabel.Location = new System.Drawing.Point(734, 12);
+            this.TimerLabel.Location = new System.Drawing.Point(979, 15);
+            this.TimerLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.TimerLabel.Name = "TimerLabel";
-            this.TimerLabel.Size = new System.Drawing.Size(195, 20);
+            this.TimerLabel.Size = new System.Drawing.Size(242, 25);
             this.TimerLabel.TabIndex = 50;
             this.TimerLabel.Text = "DD:MM:YY  HH:MM:SS";
             // 
@@ -92,9 +94,10 @@ namespace UI.UI_Forms
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Verdana", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.label1.Location = new System.Drawing.Point(419, 3);
+            this.label1.Location = new System.Drawing.Point(559, 4);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(151, 35);
+            this.label1.Size = new System.Drawing.Size(193, 45);
             this.label1.TabIndex = 49;
             this.label1.Text = "M-NAME";
             // 
@@ -102,9 +105,10 @@ namespace UI.UI_Forms
             // 
             this.btn_minimise.BackColor = System.Drawing.Color.White;
             this.btn_minimise.Font = new System.Drawing.Font("Tahoma", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btn_minimise.Location = new System.Drawing.Point(935, 3);
+            this.btn_minimise.Location = new System.Drawing.Point(1247, 4);
+            this.btn_minimise.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btn_minimise.Name = "btn_minimise";
-            this.btn_minimise.Size = new System.Drawing.Size(41, 34);
+            this.btn_minimise.Size = new System.Drawing.Size(55, 42);
             this.btn_minimise.TabIndex = 48;
             this.btn_minimise.Text = "_";
             this.toolTip1.SetToolTip(this.btn_minimise, "Minimize");
@@ -115,9 +119,10 @@ namespace UI.UI_Forms
             // 
             this.btnClose.BackColor = System.Drawing.Color.Red;
             this.btnClose.Font = new System.Drawing.Font("Tahoma", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClose.Location = new System.Drawing.Point(978, 3);
+            this.btnClose.Location = new System.Drawing.Point(1304, 4);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(41, 34);
+            this.btnClose.Size = new System.Drawing.Size(55, 42);
             this.btnClose.TabIndex = 46;
             this.btnClose.Text = "X";
             this.toolTip1.SetToolTip(this.btnClose, "Close\r\n");
@@ -128,9 +133,10 @@ namespace UI.UI_Forms
             // 
             this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(0, -3);
+            this.pictureBox1.Location = new System.Drawing.Point(0, -4);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(163, 49);
+            this.pictureBox1.Size = new System.Drawing.Size(217, 60);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 45;
             this.pictureBox1.TabStop = false;
@@ -152,11 +158,12 @@ namespace UI.UI_Forms
             this.panel1.Controls.Add(this.btn_start_auto_seq);
             this.panel1.Controls.Add(this.btn_settings);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel1.Location = new System.Drawing.Point(0, 40);
-            this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.panel1.Location = new System.Drawing.Point(0, 49);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1025, 104);
+            this.panel1.Size = new System.Drawing.Size(1367, 128);
             this.panel1.TabIndex = 57;
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // btn_reset_alarm
             // 
@@ -165,10 +172,10 @@ namespace UI.UI_Forms
             this.btn_reset_alarm.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btn_reset_alarm.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_reset_alarm.ForeColor = System.Drawing.Color.Transparent;
-            this.btn_reset_alarm.Location = new System.Drawing.Point(638, 16);
-            this.btn_reset_alarm.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btn_reset_alarm.Location = new System.Drawing.Point(851, 20);
+            this.btn_reset_alarm.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.btn_reset_alarm.Name = "btn_reset_alarm";
-            this.btn_reset_alarm.Size = new System.Drawing.Size(70, 70);
+            this.btn_reset_alarm.Size = new System.Drawing.Size(93, 86);
             this.btn_reset_alarm.TabIndex = 11;
             this.toolTip1.SetToolTip(this.btn_reset_alarm, "Reset Alarm");
             this.btn_reset_alarm.UseVisualStyleBackColor = false;
@@ -181,10 +188,10 @@ namespace UI.UI_Forms
             this.btn_open_file.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btn_open_file.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_open_file.ForeColor = System.Drawing.Color.Transparent;
-            this.btn_open_file.Location = new System.Drawing.Point(469, 16);
-            this.btn_open_file.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btn_open_file.Location = new System.Drawing.Point(625, 20);
+            this.btn_open_file.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.btn_open_file.Name = "btn_open_file";
-            this.btn_open_file.Size = new System.Drawing.Size(70, 70);
+            this.btn_open_file.Size = new System.Drawing.Size(93, 86);
             this.btn_open_file.TabIndex = 10;
             this.toolTip1.SetToolTip(this.btn_open_file, "Log Folder");
             this.btn_open_file.UseVisualStyleBackColor = false;
@@ -197,10 +204,10 @@ namespace UI.UI_Forms
             this.btn_database.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btn_database.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_database.ForeColor = System.Drawing.Color.Transparent;
-            this.btn_database.Location = new System.Drawing.Point(393, 16);
-            this.btn_database.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btn_database.Location = new System.Drawing.Point(524, 20);
+            this.btn_database.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.btn_database.Name = "btn_database";
-            this.btn_database.Size = new System.Drawing.Size(70, 70);
+            this.btn_database.Size = new System.Drawing.Size(93, 86);
             this.btn_database.TabIndex = 9;
             this.toolTip1.SetToolTip(this.btn_database, "Recipe");
             this.btn_database.UseVisualStyleBackColor = false;
@@ -215,10 +222,10 @@ namespace UI.UI_Forms
             this.btn_home.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_home.ForeColor = System.Drawing.Color.Transparent;
             this.btn_home.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_home.Location = new System.Drawing.Point(15, 16);
-            this.btn_home.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btn_home.Location = new System.Drawing.Point(20, 20);
+            this.btn_home.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.btn_home.Name = "btn_home";
-            this.btn_home.Size = new System.Drawing.Size(70, 70);
+            this.btn_home.Size = new System.Drawing.Size(93, 86);
             this.btn_home.TabIndex = 0;
             this.toolTip1.SetToolTip(this.btn_home, "Home");
             this.btn_home.UseVisualStyleBackColor = false;
@@ -230,10 +237,10 @@ namespace UI.UI_Forms
             this.btn_user_login.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btn_user_login.BackgroundImage")));
             this.btn_user_login.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btn_user_login.ForeColor = System.Drawing.Color.Transparent;
-            this.btn_user_login.Location = new System.Drawing.Point(943, 16);
-            this.btn_user_login.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btn_user_login.Location = new System.Drawing.Point(1257, 20);
+            this.btn_user_login.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.btn_user_login.Name = "btn_user_login";
-            this.btn_user_login.Size = new System.Drawing.Size(70, 70);
+            this.btn_user_login.Size = new System.Drawing.Size(93, 86);
             this.btn_user_login.TabIndex = 8;
             this.btn_user_login.Text = "User";
             this.btn_user_login.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -248,10 +255,10 @@ namespace UI.UI_Forms
             this.btn_alarm.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btn_alarm.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_alarm.ForeColor = System.Drawing.Color.Transparent;
-            this.btn_alarm.Location = new System.Drawing.Point(90, 16);
-            this.btn_alarm.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btn_alarm.Location = new System.Drawing.Point(120, 20);
+            this.btn_alarm.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.btn_alarm.Name = "btn_alarm";
-            this.btn_alarm.Size = new System.Drawing.Size(70, 70);
+            this.btn_alarm.Size = new System.Drawing.Size(93, 86);
             this.btn_alarm.TabIndex = 1;
             this.toolTip1.SetToolTip(this.btn_alarm, "Alarm Report");
             this.btn_alarm.UseVisualStyleBackColor = false;
@@ -264,10 +271,10 @@ namespace UI.UI_Forms
             this.btn_stop_auto_seq.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btn_stop_auto_seq.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_stop_auto_seq.ForeColor = System.Drawing.Color.Transparent;
-            this.btn_stop_auto_seq.Location = new System.Drawing.Point(867, 16);
-            this.btn_stop_auto_seq.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btn_stop_auto_seq.Location = new System.Drawing.Point(1156, 20);
+            this.btn_stop_auto_seq.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.btn_stop_auto_seq.Name = "btn_stop_auto_seq";
-            this.btn_stop_auto_seq.Size = new System.Drawing.Size(70, 70);
+            this.btn_stop_auto_seq.Size = new System.Drawing.Size(93, 86);
             this.btn_stop_auto_seq.TabIndex = 7;
             this.toolTip1.SetToolTip(this.btn_stop_auto_seq, "Stop");
             this.btn_stop_auto_seq.UseVisualStyleBackColor = false;
@@ -281,10 +288,10 @@ namespace UI.UI_Forms
             this.btn_manual.FlatAppearance.BorderColor = System.Drawing.Color.White;
             this.btn_manual.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_manual.ForeColor = System.Drawing.Color.Transparent;
-            this.btn_manual.Location = new System.Drawing.Point(165, 16);
-            this.btn_manual.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btn_manual.Location = new System.Drawing.Point(220, 20);
+            this.btn_manual.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.btn_manual.Name = "btn_manual";
-            this.btn_manual.Size = new System.Drawing.Size(70, 70);
+            this.btn_manual.Size = new System.Drawing.Size(93, 86);
             this.btn_manual.TabIndex = 2;
             this.toolTip1.SetToolTip(this.btn_manual, "Manual Screen");
             this.btn_manual.UseVisualStyleBackColor = false;
@@ -297,10 +304,10 @@ namespace UI.UI_Forms
             this.btn_pause_auto_seq.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btn_pause_auto_seq.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_pause_auto_seq.ForeColor = System.Drawing.Color.Transparent;
-            this.btn_pause_auto_seq.Location = new System.Drawing.Point(792, 16);
-            this.btn_pause_auto_seq.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btn_pause_auto_seq.Location = new System.Drawing.Point(1056, 20);
+            this.btn_pause_auto_seq.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.btn_pause_auto_seq.Name = "btn_pause_auto_seq";
-            this.btn_pause_auto_seq.Size = new System.Drawing.Size(70, 70);
+            this.btn_pause_auto_seq.Size = new System.Drawing.Size(93, 86);
             this.btn_pause_auto_seq.TabIndex = 6;
             this.toolTip1.SetToolTip(this.btn_pause_auto_seq, "Pause");
             this.btn_pause_auto_seq.UseVisualStyleBackColor = false;
@@ -313,10 +320,10 @@ namespace UI.UI_Forms
             this.btn_statistics.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btn_statistics.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_statistics.ForeColor = System.Drawing.Color.Transparent;
-            this.btn_statistics.Location = new System.Drawing.Point(241, 16);
-            this.btn_statistics.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btn_statistics.Location = new System.Drawing.Point(321, 20);
+            this.btn_statistics.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.btn_statistics.Name = "btn_statistics";
-            this.btn_statistics.Size = new System.Drawing.Size(70, 70);
+            this.btn_statistics.Size = new System.Drawing.Size(93, 86);
             this.btn_statistics.TabIndex = 3;
             this.toolTip1.SetToolTip(this.btn_statistics, "Production Report");
             this.btn_statistics.UseVisualStyleBackColor = false;
@@ -329,10 +336,10 @@ namespace UI.UI_Forms
             this.btn_start_auto_seq.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btn_start_auto_seq.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_start_auto_seq.ForeColor = System.Drawing.Color.Transparent;
-            this.btn_start_auto_seq.Location = new System.Drawing.Point(716, 16);
-            this.btn_start_auto_seq.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btn_start_auto_seq.Location = new System.Drawing.Point(955, 20);
+            this.btn_start_auto_seq.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.btn_start_auto_seq.Name = "btn_start_auto_seq";
-            this.btn_start_auto_seq.Size = new System.Drawing.Size(70, 70);
+            this.btn_start_auto_seq.Size = new System.Drawing.Size(93, 86);
             this.btn_start_auto_seq.TabIndex = 5;
             this.toolTip1.SetToolTip(this.btn_start_auto_seq, "Start");
             this.btn_start_auto_seq.UseVisualStyleBackColor = false;
@@ -345,10 +352,10 @@ namespace UI.UI_Forms
             this.btn_settings.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btn_settings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_settings.ForeColor = System.Drawing.Color.Transparent;
-            this.btn_settings.Location = new System.Drawing.Point(317, 16);
-            this.btn_settings.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btn_settings.Location = new System.Drawing.Point(423, 20);
+            this.btn_settings.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.btn_settings.Name = "btn_settings";
-            this.btn_settings.Size = new System.Drawing.Size(70, 70);
+            this.btn_settings.Size = new System.Drawing.Size(93, 86);
             this.btn_settings.TabIndex = 4;
             this.toolTip1.SetToolTip(this.btn_settings, "Settings");
             this.btn_settings.UseVisualStyleBackColor = false;
@@ -357,9 +364,10 @@ namespace UI.UI_Forms
             // panelContents
             // 
             this.panelContents.BackColor = System.Drawing.SystemColors.AppWorkspace;
-            this.panelContents.Location = new System.Drawing.Point(0, 144);
+            this.panelContents.Location = new System.Drawing.Point(0, 177);
+            this.panelContents.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panelContents.Name = "panelContents";
-            this.panelContents.Size = new System.Drawing.Size(1024, 604);
+            this.panelContents.Size = new System.Drawing.Size(1365, 743);
             this.panelContents.TabIndex = 59;
             this.panelContents.Visible = false;
             // 
@@ -377,19 +385,19 @@ namespace UI.UI_Forms
             this.Position_Data.BackColor = System.Drawing.Color.WhiteSmoke;
             this.Position_Data.Enabled = false;
             this.Position_Data.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Position_Data.Location = new System.Drawing.Point(-2, 743);
-            this.Position_Data.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Position_Data.Location = new System.Drawing.Point(-3, 914);
+            this.Position_Data.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Position_Data.Multiline = true;
             this.Position_Data.Name = "Position_Data";
-            this.Position_Data.Size = new System.Drawing.Size(1025, 28);
+            this.Position_Data.Size = new System.Drawing.Size(1365, 34);
             this.Position_Data.TabIndex = 0;
             this.Position_Data.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // MainForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1025, 773);
+            this.ClientSize = new System.Drawing.Size(1367, 951);
             this.Controls.Add(this.panelContents);
             this.Controls.Add(this.Position_Data);
             this.Controls.Add(this.panel1);
@@ -397,6 +405,7 @@ namespace UI.UI_Forms
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.IsMdiContainer = true;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "MainForm";
             this.Text = "MainForm";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
